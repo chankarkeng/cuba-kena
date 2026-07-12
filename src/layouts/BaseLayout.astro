@@ -11,6 +11,7 @@ interface Props {
 }
 const { lang, title, path = '' } = Astro.props;
 const siteName = t(lang, 'site.name');
+const description = t(lang, 'site.shareText');
 const langHref = (l: Lang) => (l === 'ms' ? `/${path}` : `/${l}/${path}`).replace(/\/+/g, '/');
 ---
 
@@ -21,6 +22,15 @@ const langHref = (l: Lang) => (l === 'ms' ? `/${path}` : `/${l}/${path}`).replac
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light" />
     <title>{title ? `${title} — ${siteName}` : siteName}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/png" href="/assets/favicon.png" />
+    <link rel="apple-touch-icon" href="/assets/logo.png" />
+    <!-- Rich link previews when the site is shared (WhatsApp/Facebook resolve
+         the relative image against the page URL). Static content only. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title ? `${title} — ${siteName}` : siteName} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content="/assets/logo.png" />
   </head>
   <body>
     <a class="skip-link" href="#main">{t(lang, 'site.start')}</a>
