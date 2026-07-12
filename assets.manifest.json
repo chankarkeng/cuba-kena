@@ -54,6 +54,18 @@
       "transparent": true,
       "prompt": "A simple friendly protective shield with a check mark, bold and clear",
       "alt": "A protective shield with a check mark."
+    },
+    {
+      "id": "site-logo",
+      "role": "logo",
+      "type": "raster",
+      "out": "public/assets/logo.png",
+      "aspect": "1:1",
+      "size": "square",
+      "transparent": false,
+      "prompt": "Square app icon, one single centered emblem: a friendly rounded shield in deep navy blue (#0B2E3B) with a bold golden-yellow (#FFD60A) exclamation mark in the middle, thin warm red (#C1121F) outline accent, flat warm cream paper background (#F6F1E7) filling the whole square. Simple and readable even at very small favicon size. No text, no letters, no numbers, no watermark, no real brand logos.",
+      "alt": "Cuba Kena logo: a navy shield with a gold exclamation mark.",
+      "notes": "512px PNG (favicon.png is the same art at 192px). Used as favicon, apple-touch-icon, and og:image in BaseLayout."
     }
   ]
 }

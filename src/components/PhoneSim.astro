@@ -33,6 +33,7 @@ const { sim } = Astro.props;
     <div class="navrow">
       <button type="button" data-close class="btn ghost">{sim.ui.close}</button>
       <button type="button" data-next class="btn primary" hidden>{sim.ui.next}</button>
+      <button type="button" data-share class="btn primary" aria-live="polite" hidden>{sim.ui.share}</button>
     </div>
   </div>
   <script type="application/json" data-sim set:html={JSON.stringify(sim)}></script>
@@ -54,6 +55,7 @@ const { sim } = Astro.props;
     const appbar = dialog.querySelector<HTMLElement>('[data-appbar]')!;
     const screen = dialog.querySelector<HTMLElement>('[data-screen]')!;
     const next = dialog.querySelector<HTMLButtonElement>('[data-next]')!;
+    const share = dialog.querySelector<HTMLButtonElement>('[data-share]')!;
     const revealIdx = steps.findIndex((s) => s.type === 'reveal');
     const brand = data.brand || '';
     const bank = data.loginTarget || '';
@@ -124,6 +126,7 @@ const { sim } = Astro.props;
       const step = steps[i];
       setChrome(skinOf(step));
       next.hidden = true;
+      share.hidden = step.type !== 'reveal';
 
       if (step.type === 'chat') {
         thread.push({ side: step.from === 'user' ? 'me' : 'them', text: step.text! });
@@ -164,20 +167,26 @@ const { sim } = Astro.props;
         <p class="reveal-lead"><img src="/assets/icon-shield.svg" alt="" width="32" height="32"> ${esc(data.reveal.summary)}</p>
         <h3>${esc(data.reveal.heading || '')}</h3>
         <ul class="flags">${flags}</ul>
-        <ul class="resources">${res}</ul>
-        <div class="navrow inner">
-          <button type="button" class="btn ghost" data-replay>${esc(ui.playAgain)}</button>
-          <a class="btn primary" href="#" data-share>${esc(ui.shareFamily)}</a>
-        </div></div>`;
-      screen.querySelector('[data-replay]')!.addEventListener('click', start);
-      screen.querySelector('[data-share]')!.addEventListener('click', (e) => {
-        e.preventDefault();
-        const nav = navigator as any;
-        if (nav.share) nav.share({ title: data.title, url: location.href });
-      });
+        <ul class="resources">${res}</ul></div>`;
     }
 
     next.addEventListener('click', () => go(i + 1));
+    // Share the site itself (static URL + fixed description only — never user
+    // input; zero-capture). Clipboard fallback for browsers without Web Share.
+    share.addEventListener('click', () => {
+      const url = location.origin + location.pathname;
+      if (navigator.share) {
+        navigator.share({ title: ui.shareTitle, text: ui.shareText, url }).catch(() => {});
+      } else if (navigator.clipboard) {
+        navigator.clipboard
+          .writeText(ui.shareText + '\n' + url)
+          .then(() => {
+            share.textContent = ui.copied; // aria-live announces this for SR users
+            setTimeout(() => (share.textContent = ui.share), 4000);
+          })
+          .catch(() => {});
+      }
+    });
     dialog.querySelector('[data-close]')!.addEventListener('click', () => dialog.close());
     dialog.addEventListener('close', () => { screen.innerHTML = ''; thread = []; i = 0; });
     const origShow = dialog.showModal.bind(dialog);
@@ -188,9 +197,12 @@ const { sim } = Astro.props;
 </script>
 
 <style is:global>
-  dialog.sim { border: none; padding: 0; background: transparent; max-width: 26rem; width: 94vw; }
+  dialog.sim { border: none; padding: 0; background: transparent; max-width: 26rem; width: 94vw; max-height: 100dvh; }
   dialog.sim::backdrop { background: rgba(11, 46, 59, 0.75); }
-  .simwrap { display: flex; flex-direction: column; gap: 0.6rem; }
+  /* The whole simulator (label + phone + controls) always fits the viewport:
+     the phone screen shrinks first; label and controls never collapse. */
+  .simwrap { display: flex; flex-direction: column; gap: 0.6rem; max-height: calc(100dvh - 1rem); }
+  .simlabel, .navrow { flex-shrink: 0; }
   .simlabel {
     /* Safety label: ≥18px, black on amber ≈9.7:1, rounded so it reads as a wrapper, not app UI. */
     margin: 0; background: var(--amber); color: #000; font-weight: 700; font-size: 1rem;
@@ -198,7 +210,8 @@ const { sim } = Astro.props;
   }
 
   /* --- phone shell --- */
-  .phone { background: #000; border-radius: 34px; padding: 8px; }
+  .phone { background: #000; border-radius: 34px; padding: 8px; display: flex; flex-direction: column; min-height: 0; }
+  .statusbar, .appbar, .homebar { flex-shrink: 0; }
   .statusbar { display: flex; justify-content: space-between; align-items: center; background: #fff; color: #111; font-size: 0.8rem; font-weight: 700; padding: 0.4rem 1rem; border-radius: 26px 26px 0 0; }
   .appbar { display: flex; align-items: center; gap: 0.55rem; min-height: 48px; padding: 0.55rem 0.9rem; font-size: 1rem; color: #fff; }
   .ab-back { font-size: 1.7rem; line-height: 1; }
@@ -206,9 +219,10 @@ const { sim } = Astro.props;
   .ab-name small { font-weight: 400; }
   .ab-center { flex: 1; text-align: center; font-weight: 800; }
   .ab-url { flex: 1; background: #fff; color: #123; border-radius: 20px; padding: 0.35rem 0.8rem; font-size: 0.9rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  /* Fixed height like a real phone — the screen never grows/shrinks with the
-     step content; overflowing content scrolls inside instead. */
-  .screen { background: #fff; height: min(60vh, 540px); overflow-y: auto; }
+  /* Fixed height like a real phone — the screen never grows with the step
+     content; overflowing content scrolls inside instead. It IS allowed to
+     shrink (min-height: 0) so the simulator always fits short viewports. */
+  .screen { background: #fff; height: min(60vh, 540px); min-height: 0; overflow-y: auto; }
   .homebar { height: 22px; background: #fff; border-radius: 0 0 26px 26px; display: flex; align-items: center; justify-content: center; }
   .homebar::after { content: ""; width: 120px; height: 5px; border-radius: 3px; background: #111; }
 
@@ -247,7 +261,7 @@ const { sim } = Astro.props;
   /* --- reveal breaks out of the phone into the calm education world --- */
   .revealed .statusbar, .revealed .appbar, .revealed .homebar { display: none; }
   .revealed .phone { background: var(--paper); border: 3px solid var(--navy); border-radius: 16px; }
-  .revealed .screen { background: var(--paper); height: min(70vh, 620px); border-radius: 13px; }
+  .revealed .screen { background: var(--paper); height: min(70vh, 620px); min-height: 0; border-radius: 13px; }
   .reveal { padding: 1rem; }
   .reveal-lead { display: flex; gap: 0.6rem; align-items: flex-start; font-size: 1.05rem; font-weight: 600; }
   .flags { list-style: none; padding: 0; }
@@ -258,12 +272,14 @@ const { sim } = Astro.props;
 
   /* --- simulator controls + shared buttons --- */
   .navrow { display: flex; gap: 0.7rem; }
-  .navrow.inner { border-top: 2px solid #e5ddc9; padding-top: 0.8rem; margin-top: 0.5rem; }
   .btn {
     min-height: 48px; font-size: 1.05rem; font-weight: 700; padding: 0.6rem 1.2rem; border-radius: 10px;
     border: 2px solid var(--navy); cursor: pointer; text-decoration: none;
     display: inline-flex; align-items: center; justify-content: center;
   }
+  /* .btn's display would otherwise override the UA [hidden] rule, leaving
+     Next/Share visible on steps that hide them. */
+  .btn[hidden] { display: none; }
   .btn.primary { background: var(--navy); color: #fff; flex: 1; }
   .btn.ghost { background: #fff; color: var(--navy); }
   .btn.danger { background: var(--red); color: #fff; border-color: var(--red); }

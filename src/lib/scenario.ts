@@ -64,8 +64,10 @@ export function buildSim(s: RawScenario, lang: string) {
       next: t(lang, 'site.next'),
       back: t(lang, 'site.back'),
       close: t(lang, 'site.close'),
-      playAgain: t(lang, 'site.playAgain'),
-      shareFamily: t(lang, 'site.shareFamily'),
+      share: t(lang, 'site.shareFamily'),
+      shareTitle: t(lang, 'site.name'),
+      shareText: t(lang, 'site.shareText'),
+      copied: t(lang, 'site.copied'),
       // phone-simulator app-UI chrome (fictional app patterns, never real brands)
       online: t(lang, 'sim.online'),
       unknownSource: t(lang, 'sim.unknownSource'),
