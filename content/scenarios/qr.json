@@ -1,0 +1,108 @@
+{
+  "id": "qr",
+  "titleKey": "qr.title",
+  "hotspot": {
+    "x": 51,
+    "y": 46,
+    "scale": 0.4,
+    "labelKey": "qr.hotspot"
+  },
+  "art": "public/assets/char-qr.webp",
+  "difficulty": "easy",
+  "brand": "LuckyGift Promo",
+  "loginTarget": "MyCef Bank",
+  "steps": [
+    {
+      "type": "chat",
+      "from": "seller",
+      "textKey": "qr.msg.poster",
+      "flag": "unknownQr"
+    },
+    {
+      "type": "chat",
+      "from": "seller",
+      "textKey": "qr.msg.scan",
+      "flag": "qrToApp"
+    },
+    {
+      "type": "choice",
+      "options": [
+        {
+          "textKey": "qr.opt.skeptical",
+          "next": "reveal-early",
+          "flag": "unknownQr"
+        },
+        {
+          "textKey": "qr.opt.scan",
+          "next": "dl",
+          "flag": null
+        }
+      ]
+    },
+    {
+      "id": "dl",
+      "type": "screen",
+      "screen": "apkDownload",
+      "textKey": "qr.msg.install",
+      "flag": "qrToApp"
+    },
+    {
+      "type": "screen",
+      "screen": "permissions",
+      "textKey": "qr.msg.permissions",
+      "flag": "smsAccess"
+    },
+    {
+      "type": "screen",
+      "screen": "login",
+      "textKey": "qr.msg.login",
+      "flag": "credHarvest"
+    },
+    {
+      "type": "screen",
+      "screen": "otp",
+      "textKey": "qr.msg.otp",
+      "flag": "otpTheft"
+    },
+    {
+      "type": "reveal",
+      "resourceSet": "banking"
+    }
+  ],
+  "redFlags": [
+    {
+      "id": "unknownQr",
+      "titleKey": "qr.flag.unknownQr.title",
+      "whyKey": "qr.flag.unknownQr.why",
+      "ruleKey": "qr.flag.unknownQr.rule"
+    },
+    {
+      "id": "qrToApp",
+      "titleKey": "qr.flag.qrToApp.title",
+      "whyKey": "qr.flag.qrToApp.why",
+      "ruleKey": "qr.flag.qrToApp.rule"
+    },
+    {
+      "id": "smsAccess",
+      "titleKey": "qr.flag.smsAccess.title",
+      "whyKey": "qr.flag.smsAccess.why",
+      "ruleKey": "qr.flag.smsAccess.rule"
+    },
+    {
+      "id": "credHarvest",
+      "titleKey": "qr.flag.credHarvest.title",
+      "whyKey": "qr.flag.credHarvest.why",
+      "ruleKey": "qr.flag.credHarvest.rule"
+    },
+    {
+      "id": "otpTheft",
+      "titleKey": "qr.flag.otpTheft.title",
+      "whyKey": "qr.flag.otpTheft.why",
+      "ruleKey": "qr.flag.otpTheft.rule"
+    }
+  ],
+  "reveal": {
+    "resourceSet": "banking",
+    "summaryKey": "qr.reveal.summary"
+  }
+}

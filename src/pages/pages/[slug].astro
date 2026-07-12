@@ -1,0 +1,20 @@
+---
+// Renders an info page from content/pages/*.md. Linked from the homepage
+// "Learn more" list. Pages are markdown + frontmatter (title, slug, lang, order).
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import InfoPage from '../../components/InfoPage.astro';
+import type { Lang } from '../../lib/i18n';
+
+// Bahasa Melayu pages live at the root (/pages/<slug>); other languages are at
+// /<lang>/pages/<slug> (see [lang]/pages/[slug].astro).
+export function getStaticPaths() {
+  const mods = import.meta.glob<any>('../../../content/pages/*.md', { eager: true });
+  return Object.values(mods)
+    .filter((m) => m.frontmatter.lang === 'ms')
+    .map((m) => ({ params: { slug: m.frontmatter.slug }, props: { Content: m.Content, fm: m.frontmatter } }));
+}
+const { Content, fm } = Astro.props as { Content: any; fm: any };
+---
+<BaseLayout lang={(fm.lang as Lang) ?? 'ms'} title={fm.title} path={`pages/${fm.slug}`}>
+  <InfoPage lang={(fm.lang as Lang) ?? 'ms'} fm={fm} Content={Content} />
+</BaseLayout>

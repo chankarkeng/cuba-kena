@@ -1,0 +1,102 @@
+{
+  "id": "authority",
+  "titleKey": "authority.title",
+  "hotspot": {
+    "x": 15,
+    "y": 12,
+    "scale": 0.42,
+    "labelKey": "authority.hotspot"
+  },
+  "art": "public/assets/char-authority.webp",
+  "difficulty": "medium",
+  "brand": "Officer Lim",
+  "loginTarget": "MyCef Bank",
+  "steps": [
+    {
+      "type": "chat",
+      "from": "seller",
+      "textKey": "authority.msg.accuse",
+      "flag": "fear"
+    },
+    {
+      "type": "chat",
+      "from": "seller",
+      "textKey": "authority.msg.secret",
+      "flag": "secrecy"
+    },
+    {
+      "type": "chat",
+      "from": "seller",
+      "textKey": "authority.msg.verify",
+      "flag": "safeAccount"
+    },
+    {
+      "type": "choice",
+      "options": [
+        {
+          "textKey": "authority.opt.hangup",
+          "next": "reveal-early",
+          "flag": "fear"
+        },
+        {
+          "textKey": "authority.opt.comply",
+          "next": "verify",
+          "flag": null
+        }
+      ]
+    },
+    {
+      "id": "verify",
+      "type": "screen",
+      "screen": "login",
+      "textKey": "authority.msg.login",
+      "flag": "credHarvest"
+    },
+    {
+      "type": "screen",
+      "screen": "otp",
+      "textKey": "authority.msg.otp",
+      "flag": "otpTheft"
+    },
+    {
+      "type": "reveal",
+      "resourceSet": "banking"
+    }
+  ],
+  "redFlags": [
+    {
+      "id": "fear",
+      "titleKey": "authority.flag.fear.title",
+      "whyKey": "authority.flag.fear.why",
+      "ruleKey": "authority.flag.fear.rule"
+    },
+    {
+      "id": "secrecy",
+      "titleKey": "authority.flag.secrecy.title",
+      "whyKey": "authority.flag.secrecy.why",
+      "ruleKey": "authority.flag.secrecy.rule"
+    },
+    {
+      "id": "safeAccount",
+      "titleKey": "authority.flag.safeAccount.title",
+      "whyKey": "authority.flag.safeAccount.why",
+      "ruleKey": "authority.flag.safeAccount.rule"
+    },
+    {
+      "id": "credHarvest",
+      "titleKey": "authority.flag.credHarvest.title",
+      "whyKey": "authority.flag.credHarvest.why",
+      "ruleKey": "authority.flag.credHarvest.rule"
+    },
+    {
+      "id": "otpTheft",
+      "titleKey": "authority.flag.otpTheft.title",
+      "whyKey": "authority.flag.otpTheft.why",
+      "ruleKey": "authority.flag.otpTheft.rule"
+    }
+  ],
+  "reveal": {
+    "resourceSet": "banking",
+    "summaryKey": "authority.reveal.summary"
+  }
+}

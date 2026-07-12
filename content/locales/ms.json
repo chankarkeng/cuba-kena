@@ -1,0 +1,304 @@
+{
+  "site": {
+    "name": "Cuba Kena",
+    "tagline": "Cuba kena tipu — dengan selamat — supaya anda tak tertipu betul-betul.",
+    "simLabel": "Simulasi Kesedaran — apa yang anda taip TIDAK disimpan",
+    "learnMore": "Belajar lagi",
+    "start": "Mula",
+    "next": "Seterusnya",
+    "back": "Kembali",
+    "close": "Tutup",
+    "textBigger": "Teks lebih besar",
+    "textSmaller": "Teks lebih kecil",
+    "shareFamily": "Kongsi dengan keluarga",
+    "playAgain": "Cuba sekali lagi",
+    "home": "Laman utama"
+  },
+  "sim": {
+    "online": "Dalam talian",
+    "unknownSource": "Sumber tidak dikenali",
+    "install": "Pasang",
+    "cancel": "Batal",
+    "allow": "Benarkan",
+    "deny": "Tolak",
+    "login": "Log masuk",
+    "userId": "ID pengguna",
+    "password": "Kata laluan",
+    "verify": "Sahkan",
+    "permSms": "Baca mesej SMS anda",
+    "permScreen": "Papar di atas app lain / kawal skrin",
+    "feelsWrong": "Rasa tak kena — berhenti dulu"
+  },
+  "home": {
+    "heading": "Kenali penipuan sebelum ia menipu anda",
+    "intro": "Jelajah kawasan kejiranan Malaysia ini — ada rumah, pasar, beberapa kedai makan, dan sebuah pejabat tersembunyi. Ketuk sesiapa untuk cuba penipuan mereka, dengan selamat, kemudian belajar tanda-tanda amaran. Tolak ke tepi untuk lihat semua orang.",
+    "chooseLang": "Pilih bahasa"
+  },
+  "romance": {
+    "title": "Kekasih Dalam Talian Yang Minta Duit",
+    "hotspot": "Kesunyian, berutus mesej dengan orang asing",
+    "msg": {
+      "hi": "Helo sayang, saya nampak gambar awak dan saya rasa kita ada hubungan istimewa. 🌹",
+      "love": "Awak sentiasa di hati saya. Saya tak pernah rasa begini cepat — saya mahu kita bersama.",
+      "emergency": "Sayang, saya ada kecemasan di luar negara dan akaun saya dibekukan. Awak sahaja yang saya boleh percaya.",
+      "account": "Terima kasih sayang. Tolong pindahkan RM3,000 ke akaun ini hari ini. Jangan beritahu keluarga — mereka takkan faham kita."
+    },
+    "opt": {
+      "refuse": "Kita tak pernah jumpa — saya takkan hantar duit.",
+      "help": "Alamak, macam mana saya boleh tolong?"
+    },
+    "flag": {
+      "fastLove": {
+        "title": "Cinta terlalu cepat",
+        "why": "Orang asing kata 'saya cinta awak' dalam beberapa hari untuk buat awak rasa istimewa dan hilang waspada.",
+        "rule": "Cinta sebenar tak tergesa-gesa. Perlahan dulu."
+      },
+      "neverMet": {
+        "title": "Awak tak pernah jumpa dia",
+        "why": "Mereka selalu ada alasan tak boleh jumpa atau buat panggilan video — kerana gambar itu bukan dia sebenarnya.",
+        "rule": "Tak pernah jumpa depan mata? Jangan hantar duit."
+      },
+      "sobStory": {
+        "title": "Kecemasan tiba-tiba",
+        "why": "Akaun dibekukan, bil hospital, bungkusan tersekat — cerita dibuat untuk tarik hati dan duit awak.",
+        "rule": "Pasangan dalam talian minta duit itu penipuan, setiap kali."
+      },
+      "askMoney": {
+        "title": "Minta awak pindahkan duit",
+        "why": "Sekali awak hantar, duit itu hilang — dan mereka pun hilang.",
+        "rule": "Jangan pindah duit kepada orang yang awak kenal dalam talian sahaja."
+      },
+      "secrecy": {
+        "title": "Rahsiakan",
+        "why": "'Jangan beritahu keluarga' menyingkirkan satu-satunya orang yang boleh beri amaran.",
+        "rule": "Kalau mereka suruh rahsiakan, beritahu orang yang awak percaya hari ini."
+      }
+    },
+    "reveal": {
+      "summary": "Kalau ini betul, simpanan awak sudah hilang dan 'Robert' akan lenyap. Ini penipuan cinta di Malaysia: kasih sayang cepat → cerita kecemasan sedih → 'pindah duit, jangan beritahu sesiapa'. Tapi tenang — ini hanya simulasi. Tiada apa yang awak taip disimpan atau dihantar."
+    }
+  },
+  "invest": {
+    "title": "Pelaburan 'Untung Dijamin'",
+    "hotspot": "Jurulatih pelaburan terlalu bagus",
+    "msg": {
+      "invite": "Sertai kumpulan VIP saya! Saya bantu orang biasa untung 30% sebulan, dijamin. 📈",
+      "profit": "Tengok tangkap layar ahli saya — RM1,000 jadi RM5,000 dalam dua minggu!",
+      "slots": "Tinggal 3 tempat hari ini. Deposit sekarang sebelum harga naik.",
+      "deposit": "Log masuk ke platform GerakWang kami dan deposit RM1,000 untuk mula.",
+      "otp": "Masukkan OTP yang kami hantar untuk sahkan deposit awak."
+    },
+    "opt": {
+      "skeptical": "Untung dijamin? Bunyi macam palsu.",
+      "join": "Wah, okey — macam mana nak mula?"
+    },
+    "flag": {
+      "guaranteed": {
+        "title": "Pulangan tinggi 'dijamin'",
+        "why": "Tiada pelaburan sebenar boleh janji untung tinggi tetap. Janji itu sendiri ialah penipuan.",
+        "rule": "Untung dijamin bermakna penipuan dijamin."
+      },
+      "fakeProof": {
+        "title": "Tangkap layar untung",
+        "why": "Tangkap layar untung dan testimoni 'ahli' senang dipalsukan.",
+        "rule": "Jangan percaya tangkap layar. Percaya lesen sebenar."
+      },
+      "urgency": {
+        "title": "Cepat, tempat terhad",
+        "why": "Mendesak awak menghalang awak menyemak sama ada ia betul.",
+        "rule": "Pelaburan sebenar masih ada esok."
+      },
+      "depositAcct": {
+        "title": "Deposit ke platform mereka",
+        "why": "Duit awak masuk ke app atau akaun mereka, bukan yang berlesen dan awak kawal.",
+        "rule": "Melabur hanya melalui bank atau platform berlesen."
+      },
+      "noWithdraw": {
+        "title": "Awak tak boleh keluarkan",
+        "why": "Mereka tunjuk 'untung' di skrin, kemudian sekat bila awak nak keluarkan — melainkan awak bayar lebih 'yuran'.",
+        "rule": "Tak boleh keluarkan bebas? Itu perangkap."
+      },
+      "otpTheft": {
+        "title": "Minta OTP awak",
+        "why": "OTP membolehkan mereka masuk ke akaun bank sebenar awak.",
+        "rule": "OTP hanya untuk awak. Jangan kongsi."
+      }
+    },
+    "reveal": {
+      "summary": "Kalau ini betul, RM1,000 awak — dan lebih banyak 'yuran' — sudah hilang, tanpa cara nak keluarkan. Ini penipuan pelaburan: untung dijamin → tangkap layar palsu → deposit dan OTP diserahkan. Tapi tenang — ini hanya simulasi. Tiada apa yang awak taip disimpan atau dihantar."
+    }
+  },
+  "parcel": {
+    "title": "Penipuan 'Bungkusan Anda Tertahan'",
+    "hotspot": "Kurier dengan bungkusan 'tertahan'",
+    "msg": {
+      "held": "PakejPos: Bungkusan awak tertahan di pusat kami. Kemas kini butiran untuk terima.",
+      "fee": "Yuran pelepasan kecil RM1.00 diperlukan untuk lepaskan bungkusan awak hari ini.",
+      "link": "Bayar di sini: pakejpos-delivery.top/pay — cepat, atau bungkusan dipulangkan esok.",
+      "card": "Masukkan kad bank dan butiran login awak untuk bayar yuran RM1.00.",
+      "otp": "Masukkan OTP untuk sahkan bayaran RM1.00."
+    },
+    "opt": {
+      "ignore": "Saya tak tunggu apa-apa bungkusan — saya abaikan je.",
+      "pay": "RM1 je — okey, biar saya bayar."
+    },
+    "flag": {
+      "unexpected": {
+        "title": "Bungkusan yang awak tak pesan",
+        "why": "Mesej itu harap awak sedang menunggu sesuatu dan tekan sebelum berfikir.",
+        "rule": "Tak tunggu bungkusan? Ia tak benar."
+      },
+      "smallFee": {
+        "title": "Yuran kecil je",
+        "why": "RM1 itu umpan — ia buat awak masukkan kad, itulah sasaran sebenar.",
+        "rule": "Kurier sebenar tak kejar yuran kecil melalui link."
+      },
+      "badLink": {
+        "title": "Bayar melalui link ini",
+        "why": "Link itu buka laman palsu yang nampak macam kurier, dibina untuk rampas butiran awak.",
+        "rule": "Jangan bayar melalui link dalam mesej."
+      },
+      "cardHarvest": {
+        "title": "Minta kad + login bank",
+        "why": "Untuk 'bayar RM1' mereka ambil nombor penuh kad dan kata laluan bank awak.",
+        "rule": "Taip kad awak hanya dalam app yang awak sendiri buka."
+      },
+      "otpTheft": {
+        "title": "Minta OTP awak",
+        "why": "Dengan OTP mereka kosongkan akaun — bukan ambil RM1.",
+        "rule": "OTP hanya untuk awak. Jangan kongsi."
+      }
+    },
+    "reveal": {
+      "summary": "Kalau ini betul, mereka bukan ambil RM1 — mereka kosongkan akaun awak. Ini penipuan bungkusan: 'bungkusan tertahan' yang tak dijangka → yuran kecil → link palsu yang curi kad dan OTP awak. Tapi tenang — ini hanya simulasi. Tiada apa yang awak taip disimpan atau dihantar."
+    }
+  },
+  "authority": {
+    "title": "Penipuan 'Akaun Selamat' Pegawai Palsu",
+    "hotspot": "'Pegawai' garang di telefon",
+    "msg": {
+      "accuse": "Ini Officer Lim. Akaun bank awak dikaitkan dengan jenayah. Kalau awak tak bekerjasama sekarang, awak akan ditangkap.",
+      "secret": "Jangan beritahu sesiapa — walaupun keluarga awak. Ini siasatan sulit.",
+      "verify": "Untuk bersihkan nama awak, pindahkan duit ke akaun selamat kami dan sahkan identiti awak sekarang.",
+      "login": "Log masuk ke bank awak sekarang supaya kami boleh 'sahkan' akaun awak.",
+      "otp": "Bacakan OTP yang bank baru hantar."
+    },
+    "opt": {
+      "hangup": "Polis sebenar tak buat macam ni — saya letak telefon.",
+      "comply": "Saya takut. Okey, apa yang saya kena buat?"
+    },
+    "flag": {
+      "fear": {
+        "title": "Ancaman dan ketakutan",
+        "why": "'Awak akan ditangkap' mematikan fikiran tenang dan buat awak patuh.",
+        "rule": "Takut ialah alatnya. Letak telefon dan tarik nafas."
+      },
+      "secrecy": {
+        "title": "Jangan beritahu sesiapa",
+        "why": "Kerahsiaan menghalang keluarga atau bank awak daripada mengesan penipuan.",
+        "rule": "Pegawai sebenar tak larang awak beritahu keluarga."
+      },
+      "safeAccount": {
+        "title": "Pindah ke 'akaun selamat'",
+        "why": "Tiada akaun selamat — itu akaun penipu.",
+        "rule": "Tiada pihak berkuasa sebenar suruh awak pindahkan duit."
+      },
+      "credHarvest": {
+        "title": "Log masuk untuk 'sahkan'",
+        "why": "Mereka rakam login bank awak semasa awak taip.",
+        "rule": "Jangan log masuk ke bank sebab pemanggil suruh."
+      },
+      "otpTheft": {
+        "title": "Bacakan OTP awak",
+        "why": "OTP awak ialah kunci terakhir ke akaun awak.",
+        "rule": "Jangan bacakan OTP kepada sesiapa dalam panggilan."
+      }
+    },
+    "reveal": {
+      "summary": "Kalau ini betul, duit awak sudah dipindah ke 'akaun selamat' penipu. Ini penipuan menyamar: tuduhan menakutkan → 'jangan beritahu sesiapa' → log masuk dan kongsi OTP. Polis dan bank sebenar tak pernah minta begini. Tapi tenang — ini hanya simulasi. Tiada apa yang awak taip disimpan atau dihantar."
+    }
+  },
+  "qr": {
+    "title": "Penipuan 'Hadiah Percuma' Kod QR",
+    "hotspot": "Mengimbas kod QR misteri",
+    "msg": {
+      "poster": "🎁 Imbas kod QR ini untuk tuntut hadiah cabutan bertuah PERCUMA! Semua orang menang hari ini.",
+      "scan": "Imbas dia, kemudian pasang app LuckyGift untuk terima hadiah awak.",
+      "install": "Pasang app LuckyGift. Kalau telefon beri amaran 'tidak selamat', tekan teruskan je.",
+      "permissions": "App perlu baca SMS dan kawal skrin awak untuk hantar hadiah.",
+      "login": "Log masuk dengan bank awak untuk terima wang hadiah RM500.",
+      "otp": "Masukkan OTP yang bank baru hantar untuk tuntut hadiah awak."
+    },
+    "opt": {
+      "skeptical": "Kenapa kena pasang app untuk hadiah percuma?",
+      "scan": "Hadiah percuma? Okey, biar saya imbas."
+    },
+    "flag": {
+      "unknownQr": {
+        "title": "Kod QR entah dari mana",
+        "why": "Poster, pelekat atau mesej dengan QR 'hadiah percuma' itu umpan — awak tak nampak ke mana ia sebenarnya bawa.",
+        "rule": "Jangan imbas kod QR rawak untuk hadiah."
+      },
+      "qrToApp": {
+        "title": "QR yang pasang app",
+        "why": "QR selamat buka menu atau laman. Yang suruh awak pasang app dari link itulah penipuannya.",
+        "rule": "Jangan pasang app yang dihantar oleh kod QR."
+      },
+      "smsAccess": {
+        "title": "Nak baca SMS awak",
+        "why": "Itu cara OTP awak dicuri. App hadiah tak perlu SMS awak.",
+        "rule": "Kebenaran tak masuk akal? Tolak dan padam app."
+      },
+      "credHarvest": {
+        "title": "Minta login bank awak",
+        "why": "Awak tak pernah log masuk bank untuk 'terima' duit — hanya penipu yang untung.",
+        "rule": "Jangan taip kata laluan bank dalam app yang dihantar."
+      },
+      "otpTheft": {
+        "title": "Minta OTP awak",
+        "why": "OTP ialah kunci terakhir — ia kosongkan akaun awak.",
+        "rule": "OTP hanya untuk awak. Jangan kongsi."
+      }
+    },
+    "reveal": {
+      "summary": "Kalau ini betul, akaun awak sudah kosong — memang tiada hadiah pun. Ini penipuan QR: QR 'hadiah percuma' → app dari link → SMS, login bank dan OTP awak diambil. Tapi tenang — ini hanya simulasi. Tiada apa yang awak taip disimpan atau dihantar."
+    }
+  },
+  "callcenter": {
+    "title": "Di Sebalik Tabir: Pejabat Penipu",
+    "hotspot": "Siapa sebenarnya di sebalik penipuan?",
+    "msg": {
+      "intro": "Psst… nak tengok siapa sebenarnya yang mesej awak? Naik ke pejabat ni.",
+      "truth": "'Pegawai', 'kekasih', 'staf bank' — selalunya pekerja yang sama dalam satu pusat panggilan penipu. Atas pakai kemeja kemas, bawah meja pakai seluar pendek dan selipar."
+    },
+    "flag": {
+      "disguise": {
+        "title": "Satu kostum, bukan seorang manusia",
+        "why": "Mereka pakai pakaian seragam atau gambar kacak macam kostum. Apa yang awak nampak bukan siapa mereka sebenarnya.",
+        "rule": "Jawatan atau gambar tak buktikan apa-apa. Semak sendiri."
+      },
+      "notPersonal": {
+        "title": "Ia bukan tentang awak",
+        "why": "Mereka mesej beribu-ribu orang dengan skrip yang sama. Awak tak dipilih khas.",
+        "rule": "Orang asing yang hubungi awak dulu patut diwaspadai lebih."
+      },
+      "script": {
+        "title": "Mereka ikut skrip",
+        "why": "Setiap penipuan guna langkah sama: teruja atau takut, kemudian tergesa-gesa, kemudian rahsia, kemudian 'bayar' atau 'log masuk'.",
+        "rule": "Kenali langkah-langkah itu — itulah cara awak kalahkan mana-mana penipuan."
+      }
+    },
+    "reveal": {
+      "summary": "Orang di sebalik setiap penipuan di sini ialah penjenayah biasa yang membaca skrip dalam satu pejabat — atas pakai kemeja kemas, bawah meja pakai seluar pendek dan selipar. Ia tak pernah benar, dan menjadi sasaran bukan salah awak. Kenali langkah-langkahnya, awak boleh hentikan yang sebenar. Kalau awak atau orang yang awak kenal terkena, bantuan ada di bawah."
+    }
+  },
+  "resources": {
+    "banking": {
+      "heading": "Kalau anda atau kenalan tertipu",
+      "nsrc": "Talian Bantuan Mangsa Penipuan (NSRC) — telefon 997 dengan segera.",
+      "bank": "Talian penipuan bank anda (24 jam) — kunci akaun segera.",
+      "cyber999": "Cyber999 / MyCERT — laporkan app dan link penipuan.",
+      "semakmule": "Semak Mule (PDRM) — semak nombor akaun/telefon sebelum bayar."
+    }
+  }
+}

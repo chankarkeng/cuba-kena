@@ -1,0 +1,128 @@
+---
+// Shared page shell: semantic landmarks, skip link, language switcher, and the
+// text-size control. Accessibility here is a safety feature (see docs/DESIGN.md).
+import { LANGS, LANG_NAMES, t, type Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+  title?: string;
+  /** path suffix to keep the current page when switching language, e.g. "" for home */
+  path?: string;
+}
+const { lang, title, path = '' } = Astro.props;
+const siteName = t(lang, 'site.name');
+const langHref = (l: Lang) => (l === 'ms' ? `/${path}` : `/${l}/${path}`).replace(/\/+/g, '/');
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>{title ? `${title} — ${siteName}` : siteName}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{t(lang, 'site.start')}</a>
+
+    <header class="topbar">
+      <a class="brand" href={lang === 'ms' ? '/' : `/${lang}/`}>{siteName}</a>
+
+      <div class="controls">
+        <!-- Text size: session-only, no storage (zero-capture). Scales the whole UI via rem. -->
+        <div class="textsize" role="group" aria-label={t(lang, 'site.textBigger')}>
+          <button type="button" data-textsize="-" aria-label={t(lang, 'site.textSmaller')}>A−</button>
+          <button type="button" data-textsize="+" aria-label={t(lang, 'site.textBigger')}>A+</button>
+        </div>
+
+        <nav class="langs" aria-label={t(lang, 'home.chooseLang')}>
+          {LANGS.map((l) => (
+            <a href={langHref(l)} aria-current={l === lang ? 'true' : undefined} lang={l}>{LANG_NAMES[l]}</a>
+          ))}
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <script>
+      // Whole-UI text scaling. Held in memory only — nothing is persisted,
+      // because persistence would be a storage path we deliberately don't have.
+      let scale = 1;
+      const apply = () => (document.documentElement.style.fontSize = 18 * scale + 'px');
+      document.querySelectorAll('[data-textsize]').forEach((b) =>
+        b.addEventListener('click', () => {
+          scale = Math.min(1.8, Math.max(0.9, scale + (b.getAttribute('data-textsize') === '+' ? 0.15 : -0.15)));
+          apply();
+        }),
+      );
+    </script>
+
+    <style is:global>
+      :root {
+        --red: #c1121f;
+        --gold: #ffd60a;
+        --green: #1b9c85;
+        --navy: #0b2e3b;
+        --amber: #e8a33d;
+        --paper: #f6f1e7;
+        font-size: 18px; /* elderly-first base; scaled by the A−/A+ control */
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        font-size: 1rem; /* ≥18px */
+        line-height: 1.6;
+        color: var(--navy);
+        background: var(--paper);
+        /* the full-bleed scene uses 100vw; contain any scrollbar-width gutter so
+           the page itself never scrolls horizontally (accessibility rule). */
+        overflow-x: hidden;
+      }
+      main { max-width: 62rem; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+      p { font-size: 1.05rem; max-width: 40rem; }
+      h1 { font-size: 2rem; line-height: 1.25; }
+      h2 { font-size: 1.5rem; }
+
+      a { color: #8a0c16; }
+      :focus-visible { outline: 4px solid var(--navy); outline-offset: 2px; }
+
+      .skip-link {
+        position: absolute; left: -999px; top: 0;
+        background: var(--navy); color: #fff; padding: 0.75rem 1rem;
+      }
+      .skip-link:focus { left: 0; z-index: 10; }
+
+      .topbar {
+        display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between;
+        padding: 0.75rem 1rem; background: #fff; border-bottom: 3px solid var(--navy);
+      }
+      .brand { font-weight: 800; font-size: 1.25rem; color: var(--navy); text-decoration: none; }
+      .controls { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+
+      /* Every interactive target ≥ 48px, generous spacing, no tiny buttons. */
+      button, .langs a, .textsize button {
+        min-height: 48px; min-width: 48px;
+        font-size: 1rem; padding: 0.6rem 1rem;
+        border-radius: 10px; cursor: pointer;
+      }
+      .textsize { display: flex; gap: 0.5rem; }
+      .textsize button { font-weight: 800; background: #fff; border: 2px solid var(--navy); color: var(--navy); }
+
+      .langs { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+      .langs a {
+        display: inline-flex; align-items: center;
+        text-decoration: none; color: var(--navy);
+        border: 2px solid var(--navy); background: #fff;
+      }
+      .langs a[aria-current="true"] { background: var(--navy); color: #fff; }
+
+      @media (prefers-reduced-motion: reduce) {
+        * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+      }
+    </style>
+  </body>
+</html>

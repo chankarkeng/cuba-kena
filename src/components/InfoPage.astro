@@ -1,0 +1,77 @@
+---
+// Shared shell for the markdown info pages: a back-to-home button, a per-page
+// hero illustration (keyed by slug), then the rendered markdown with richer
+// "prose" styling so the pages don't read as plain text. Used by both the ms
+// route (pages/[slug]) and the localized route ([lang]/pages/[slug]).
+import { t, type Lang } from '../lib/i18n';
+
+interface Props { lang: Lang; fm: { title: string; slug: string }; Content: any }
+const { lang, fm, Content } = Astro.props;
+
+// Per-page hero. Language-agnostic art (no text in image), shared across locales.
+const HEROES: Record<string, { src: string; alt: string }> = {
+  about: { src: '/assets/edu-family.webp', alt: 'A younger person and their elderly parent looking at a phone together.' },
+  'how-scams-work': { src: '/assets/edu-spot.webp', alt: 'A magnifying glass and a shield over a phone showing warning flags.' },
+  'real-scams': { src: '/assets/edu-help.webp', alt: 'A hand making a help call while a shield keeps money safe.' },
+};
+const hero = HEROES[fm.slug];
+const homeHref = lang === 'ms' ? '/' : `/${lang}/`;
+---
+<a class="back" href={homeHref}>
+  <span aria-hidden="true">←</span> {t(lang, 'site.home')}
+</a>
+
+{hero && <img class="hero" src={hero.src} alt={hero.alt} width="1200" height="675" loading="eager" />}
+
+<article class="prose">
+  <Content />
+</article>
+
+<a class="back back--bottom" href={homeHref}>
+  <span aria-hidden="true">←</span> {t(lang, 'site.home')}
+</a>
+
+<style>
+  .back {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    min-height: 48px; padding: 0.5rem 1.1rem; margin-bottom: 1.25rem;
+    background: #fff; border: 2px solid var(--navy); border-radius: 999px;
+    color: var(--navy); font-weight: 700; font-size: 1rem; text-decoration: none;
+  }
+  .back:hover, .back:focus-visible { background: var(--gold); }
+  .back--bottom { margin-top: 2rem; }
+
+  .hero {
+    display: block; width: 100%; height: auto; max-width: 42rem;
+    border: 3px solid var(--navy); border-radius: 16px; margin: 0 0 1.75rem;
+    box-shadow: 0 10px 26px rgba(11, 46, 59, 0.16);
+  }
+
+  .prose { max-width: 40rem; }
+  .prose :global(h1) {
+    font-size: clamp(1.7rem, 5vw, 2.2rem); line-height: 1.2; margin: 0 0 1rem; text-wrap: balance;
+  }
+  /* Section headings get a warm accent rule so sections read at a glance. */
+  .prose :global(h2) {
+    font-size: 1.45rem; line-height: 1.25; margin: 2.2rem 0 0.6rem; padding-top: 1.1rem;
+    border-top: 3px solid var(--gold); text-wrap: balance;
+  }
+  .prose :global(h3) { font-size: 1.2rem; margin: 1.6rem 0 0.4rem; color: #8a0c16; }
+  /* Lead paragraph (first one) reads a touch larger and calmer. */
+  .prose :global(h1 + p) { font-size: 1.2rem; color: var(--navy); }
+  .prose :global(p) { font-size: 1.05rem; line-height: 1.65; }
+  .prose :global(ul), .prose :global(ol) { padding-left: 1.3rem; }
+  .prose :global(li) { margin: 0.5rem 0; font-size: 1.05rem; line-height: 1.6; }
+  .prose :global(strong) { color: #8a0c16; }
+  .prose :global(a) { color: #8a0c16; font-weight: 700; }
+  .prose :global(hr) { border: none; border-top: 2px solid var(--paper); background: none; margin: 2rem 0; }
+
+  /* Any image the markdown drops in a section becomes a framed figure. */
+  .prose :global(img) {
+    display: block; width: 100%; max-width: 22rem; height: auto;
+    border: 3px solid var(--navy); border-radius: 14px; margin: 1.25rem auto;
+    box-shadow: 0 8px 20px rgba(11, 46, 59, 0.14);
+  }
+
+  @media (prefers-reduced-motion: reduce) { .back { transition: none; } }
+</style>

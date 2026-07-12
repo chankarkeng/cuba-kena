@@ -1,0 +1,21 @@
+---
+// Localized info pages: /en/pages/<slug>, /zh/pages/<slug>, /ta/pages/<slug>.
+// (Bahasa Melayu lives at /pages/<slug>.)
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import InfoPage from '../../../components/InfoPage.astro';
+import type { Lang } from '../../../lib/i18n';
+
+export function getStaticPaths() {
+  const mods = import.meta.glob<any>('../../../../content/pages/*.md', { eager: true });
+  return Object.values(mods)
+    .filter((m) => ['en', 'zh', 'ta'].includes(m.frontmatter.lang))
+    .map((m) => ({
+      params: { lang: m.frontmatter.lang, slug: m.frontmatter.slug },
+      props: { Content: m.Content, fm: m.frontmatter },
+    }));
+}
+const { Content, fm } = Astro.props as { Content: any; fm: any };
+---
+<BaseLayout lang={fm.lang as Lang} title={fm.title} path={`pages/${fm.slug}`}>
+  <InfoPage lang={fm.lang as Lang} fm={fm} Content={Content} />
+</BaseLayout>

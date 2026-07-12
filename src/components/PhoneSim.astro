@@ -1,0 +1,271 @@
+---
+// PhoneSim — the single, reusable simulation island, rendered inside a phone
+// simulator. Each step is skinned as the *kind* of app scammers actually use
+// (a messaging app, an install sheet, a permissions dialog, a bank login, an
+// OTP screen) so the victim's-eye view feels real. The reveal then visually
+// breaks OUT of the phone into the calm "education world".
+//
+// SAFETY (non-negotiable):
+//  - Zero capture: no network/storage code, and the mock bank/OTP inputs are
+//    never read or transmitted. Typed values die in the DOM on close.
+//  - Fictional brands only: the messenger/bank are invented names + generic app
+//    *patterns*, never a real app's name or logo. `data.loginTarget` is checked
+//    by the validator against real institutions.
+//  - Persistent awareness label above the phone; mandatory reveal reachable from
+//    every screen via the "feels wrong — stop" escape.
+import type { SimData } from '../lib/scenario';
+interface Props { sim: SimData }
+const { sim } = Astro.props;
+---
+<dialog id={`sim-${sim.id}`} class="sim" aria-label={sim.title}>
+  <div class="simwrap" data-wrap>
+    <!-- Meta label, deliberately OUTSIDE the phone screen so it never reads as app UI. -->
+    <p class="simlabel">⚠ {sim.simLabel}</p>
+
+    <div class="phone">
+      <div class="statusbar" aria-hidden="true"><span>9:41</span><span>▮▮▮ 100%</span></div>
+      <div class="appbar" data-appbar></div>
+      <div class="screen" data-screen aria-live="polite" tabindex="-1"></div>
+      <div class="homebar" aria-hidden="true"></div>
+    </div>
+
+    <!-- Simulator controls, outside the phone: clearly not part of the "app". -->
+    <div class="navrow">
+      <button type="button" data-close class="btn ghost">{sim.ui.close}</button>
+      <button type="button" data-next class="btn primary" hidden>{sim.ui.next}</button>
+    </div>
+  </div>
+  <script type="application/json" data-sim set:html={JSON.stringify(sim)}></script>
+</dialog>
+
+<script>
+  // Generic runner: hoisted once, wires every dialog from its embedded JSON.
+  type Step = { type: string; from: string | null; screen: string | null; text: string | null; id: string | null; options: { text: string; next: string }[] };
+  // HTML-escape: all interpolated values are build-time trusted content, but this
+  // hardens against a future translation containing < > & from injecting markup.
+  const esc = (s: any) =>
+    s == null ? '' : String(s).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]!);
+
+  function initSim(dialog: HTMLDialogElement) {
+    const data = JSON.parse(dialog.querySelector('[data-sim]')!.textContent!);
+    const ui = data.ui;
+    const steps: Step[] = data.steps;
+    const wrap = dialog.querySelector<HTMLElement>('[data-wrap]')!;
+    const appbar = dialog.querySelector<HTMLElement>('[data-appbar]')!;
+    const screen = dialog.querySelector<HTMLElement>('[data-screen]')!;
+    const next = dialog.querySelector<HTMLButtonElement>('[data-next]')!;
+    const revealIdx = steps.findIndex((s) => s.type === 'reveal');
+    const brand = data.brand || '';
+    const bank = data.loginTarget || '';
+    const slug = (brand.toLowerCase().replace(/[^a-z0-9]+/g, '') || 'promo');
+    const domain = slug + '-deal.top'; // fictional; never fetched
+
+    let i = 0;
+    let thread: { side: string; text: string }[] = [];
+
+    const start = () => { i = 0; thread = []; render(); };
+    const go = (n: number) => { i = n; render(); };
+    const target = (key: string) => {
+      if (key === 'reveal-early' || key === 'reveal') return revealIdx;
+      const idx = steps.findIndex((s) => s.id === key);
+      return idx >= 0 ? idx : i + 1;
+    };
+    const skinOf = (step: Step) =>
+      step.type === 'chat' || step.type === 'choice' ? 'messenger' : step.type === 'reveal' ? 'reveal' : step.screen!;
+
+    function setChrome(skin: string) {
+      wrap.className = 'simwrap skin-' + skin + (skin === 'reveal' ? ' revealed' : '');
+      if (skin === 'messenger')
+        appbar.innerHTML = `<span class="ab-back" aria-hidden="true">‹</span><span class="ab-name"><strong>${esc(brand)}</strong><small>${esc(ui.online)}</small></span>`;
+      else if (skin === 'login' || skin === 'otp') appbar.innerHTML = `<span class="ab-center">🏦 ${esc(bank)}</span>`;
+      else if (skin === 'apkDownload') appbar.innerHTML = `<span class="ab-url">🔒 ${esc(domain)}</span>`;
+      else if (skin === 'permissions') appbar.innerHTML = `<span class="ab-center">System</span>`;
+      else appbar.innerHTML = '';
+    }
+
+    // "This feels wrong — stop" escape on every scam screen → jumps to the reveal
+    // and rewards leaving early (docs/DESIGN.md requires this safe exit).
+    const escapeBtn = `<button type="button" class="escape" data-safe>🚩 ${esc(ui.feelsWrong)}</button>`;
+
+    function mock(step: Step): string {
+      switch (step.screen) {
+        case 'apkDownload':
+          return `<div class="card"><div class="file">📦 ${esc(slug)}.apk</div><p class="warn">⚠ ${esc(ui.unknownSource)}</p><p>${esc(step.text)}</p>
+            <div class="row2"><button type="button" class="btn ghost" data-safe>${esc(ui.cancel)}</button><button type="button" class="btn danger" data-adv>${esc(ui.install)}</button></div>${escapeBtn}</div>`;
+        case 'permissions':
+          return `<div class="card"><div class="perm-icon" aria-hidden="true">🔒</div><p>${esc(step.text)}</p>
+            <ul class="perm-list"><li>📩 ${esc(ui.permSms)}</li><li>🖥 ${esc(ui.permScreen)}</li></ul>
+            <div class="row2"><button type="button" class="btn ghost" data-safe>${esc(ui.deny)}</button><button type="button" class="btn danger" data-adv>${esc(ui.allow)}</button></div>${escapeBtn}</div>`;
+        case 'login':
+          return `<div class="card"><div class="bank-logo">${esc(bank)}</div><p>${esc(step.text)}</p>
+            <label>${esc(ui.userId)}<input type="text" autocomplete="off"></label>
+            <label>${esc(ui.password)}<input type="password" autocomplete="off"></label>
+            <button type="button" class="btn primary block" data-adv>${esc(ui.login)}</button>${escapeBtn}</div>`;
+        case 'otp':
+          return `<div class="card"><div class="bank-logo">${esc(bank)}</div><p>${esc(step.text)}</p>
+            <div class="otp">${Array.from({ length: 6 }).map(() => '<input inputmode="numeric" maxlength="1" autocomplete="off" aria-label="OTP">').join('')}</div>
+            <button type="button" class="btn primary block" data-adv>${esc(ui.verify)}</button>${escapeBtn}</div>`;
+        default:
+          return `<div class="card"><p>${esc(step.text || '')}</p><button type="button" class="btn primary block" data-adv>${esc(ui.next)}</button>${escapeBtn}</div>`;
+      }
+    }
+
+    function renderThread(extra = '') {
+      const bubbles = thread.map((b) => `<p class="bubble ${b.side}">${esc(b.text)}</p>`).join('');
+      screen.innerHTML = `<div class="chat">${bubbles}${extra}</div>`;
+    }
+
+    function wireSafeAdv() {
+      screen.querySelectorAll<HTMLButtonElement>('[data-adv]').forEach((b) => b.addEventListener('click', () => go(i + 1)));
+      screen.querySelectorAll<HTMLButtonElement>('[data-safe]').forEach((b) => b.addEventListener('click', () => go(revealIdx)));
+    }
+
+    function render() {
+      const step = steps[i];
+      setChrome(skinOf(step));
+      next.hidden = true;
+
+      if (step.type === 'chat') {
+        thread.push({ side: step.from === 'user' ? 'me' : 'them', text: step.text! });
+        renderThread(escapeBtn); // safe exit available on every scam screen
+        wireSafeAdv();
+        next.hidden = false; // scripted chat advances via the sim's Next control
+        screen.scrollTop = screen.scrollHeight;
+      } else if (step.type === 'choice') {
+        const chips = `<div class="chips">${step.options.map((o, k) => `<button type="button" class="chip" data-opt="${k}">${esc(o.text)}</button>`).join('')}</div>`;
+        renderThread(chips);
+        screen.querySelectorAll<HTMLButtonElement>('[data-opt]').forEach((b) =>
+          b.addEventListener('click', () => {
+            const o = step.options[+b.dataset.opt!];
+            thread.push({ side: 'me', text: o.text });
+            go(target(o.next));
+          }),
+        );
+        screen.querySelector<HTMLButtonElement>('[data-opt]')?.focus();
+        screen.scrollTop = screen.scrollHeight;
+      } else if (step.type === 'screen') {
+        screen.scrollTop = 0;
+        screen.innerHTML = mock(step);
+        wireSafeAdv();
+        screen.focus(); // land keyboard/SR focus in the new content
+      } else if (step.type === 'reveal') {
+        screen.scrollTop = 0;
+        renderReveal();
+        screen.focus();
+      }
+    }
+
+    function renderReveal() {
+      const flags = data.redFlags
+        .map((f: any) => `<li class="flag"><img src="/assets/icon-flag.svg" alt="" width="28" height="28"><div><strong>${esc(f.title)}</strong><p>${esc(f.why)}</p><p class="rule">✅ ${esc(f.rule)}</p></div></li>`)
+        .join('');
+      const res = data.reveal.items.map((r: string) => `<li>${esc(r)}</li>`).join('');
+      screen.innerHTML = `<div class="reveal">
+        <p class="reveal-lead"><img src="/assets/icon-shield.svg" alt="" width="32" height="32"> ${esc(data.reveal.summary)}</p>
+        <h3>${esc(data.reveal.heading || '')}</h3>
+        <ul class="flags">${flags}</ul>
+        <ul class="resources">${res}</ul>
+        <div class="navrow inner">
+          <button type="button" class="btn ghost" data-replay>${esc(ui.playAgain)}</button>
+          <a class="btn primary" href="#" data-share>${esc(ui.shareFamily)}</a>
+        </div></div>`;
+      screen.querySelector('[data-replay]')!.addEventListener('click', start);
+      screen.querySelector('[data-share]')!.addEventListener('click', (e) => {
+        e.preventDefault();
+        const nav = navigator as any;
+        if (nav.share) nav.share({ title: data.title, url: location.href });
+      });
+    }
+
+    next.addEventListener('click', () => go(i + 1));
+    dialog.querySelector('[data-close]')!.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('close', () => { screen.innerHTML = ''; thread = []; i = 0; });
+    const origShow = dialog.showModal.bind(dialog);
+    dialog.showModal = () => { origShow(); start(); };
+  }
+
+  document.querySelectorAll<HTMLDialogElement>('dialog.sim').forEach(initSim);
+</script>
+
+<style is:global>
+  dialog.sim { border: none; padding: 0; background: transparent; max-width: 26rem; width: 94vw; }
+  dialog.sim::backdrop { background: rgba(11, 46, 59, 0.75); }
+  .simwrap { display: flex; flex-direction: column; gap: 0.6rem; }
+  .simlabel {
+    /* Safety label: ≥18px, black on amber ≈9.7:1, rounded so it reads as a wrapper, not app UI. */
+    margin: 0; background: var(--amber); color: #000; font-weight: 700; font-size: 1rem;
+    padding: 0.55rem 0.8rem; text-align: center; border-radius: 12px;
+  }
+
+  /* --- phone shell --- */
+  .phone { background: #000; border-radius: 34px; padding: 8px; }
+  .statusbar { display: flex; justify-content: space-between; align-items: center; background: #fff; color: #111; font-size: 0.8rem; font-weight: 700; padding: 0.4rem 1rem; border-radius: 26px 26px 0 0; }
+  .appbar { display: flex; align-items: center; gap: 0.55rem; min-height: 48px; padding: 0.55rem 0.9rem; font-size: 1rem; color: #fff; }
+  .ab-back { font-size: 1.7rem; line-height: 1; }
+  .ab-name { display: flex; flex-direction: column; line-height: 1.15; }
+  .ab-name small { font-weight: 400; }
+  .ab-center { flex: 1; text-align: center; font-weight: 800; }
+  .ab-url { flex: 1; background: #fff; color: #123; border-radius: 20px; padding: 0.35rem 0.8rem; font-size: 0.9rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  /* Fixed height like a real phone — the screen never grows/shrinks with the
+     step content; overflowing content scrolls inside instead. */
+  .screen { background: #fff; height: min(60vh, 540px); overflow-y: auto; }
+  .homebar { height: 22px; background: #fff; border-radius: 0 0 26px 26px; display: flex; align-items: center; justify-content: center; }
+  .homebar::after { content: ""; width: 120px; height: 5px; border-radius: 3px; background: #111; }
+
+  /* --- app skins (fictional patterns, not real brands) --- */
+  .skin-messenger .appbar { background: #0b5230; } /* white text ≈9.3:1 (≥7:1) */
+  .skin-messenger .screen { background: #ece5dd; }
+  .skin-login .appbar, .skin-otp .appbar { background: #123a6b; }
+  .skin-login .screen, .skin-otp .screen { background: #f4f6fa; }
+  .skin-apkDownload .appbar { background: #e9eef3; }
+  .skin-permissions .appbar { background: #2b2b2b; }
+
+  /* messaging */
+  .chat { padding: 0.8rem; display: flex; flex-direction: column; gap: 0.4rem; }
+  .bubble { max-width: 82%; padding: 0.6rem 0.8rem; border-radius: 12px; font-size: 1.02rem; box-shadow: 0 1px 1px rgba(0, 0, 0, 0.12); }
+  .bubble.them { background: #fff; align-self: flex-start; border-top-left-radius: 3px; }
+  .bubble.me { background: #d6f8cc; align-self: flex-end; border-top-right-radius: 3px; }
+  .chips { display: flex; flex-direction: column; gap: 0.5rem; margin-top: 0.5rem; }
+  .chip { background: #fff; border: 2px solid #0b5230; color: var(--navy); font-weight: 700; border-radius: 20px; padding: 0.6rem 1rem; min-height: 48px; font-size: 1rem; text-align: left; cursor: pointer; }
+
+  /* generic app cards */
+  .card { padding: 1rem; }
+  .card .file { font-weight: 800; font-size: 1.1rem; }
+  .card .warn { color: #8a0c16; font-weight: 800; }
+  .row2 { display: flex; gap: 0.6rem; margin-top: 0.8rem; }
+  .row2 .btn { flex: 1; }
+  .perm-icon { font-size: 2rem; text-align: center; }
+  .perm-list { list-style: none; padding: 0; }
+  .perm-list li { border: 2px solid var(--red); border-radius: 10px; padding: 0.55rem; margin: 0.45rem 0; }
+  .bank-logo { font-size: 1.3rem; font-weight: 800; color: #123a6b; text-align: center; margin-bottom: 0.6rem; }
+  .card label { display: block; font-weight: 700; margin: 0.6rem 0; }
+  .card input { display: block; width: 100%; min-height: 48px; font-size: 1.1rem; padding: 0.5rem; margin-top: 0.3rem; border: 2px solid #123a6b; border-radius: 8px; }
+  .otp { display: flex; gap: 0.4rem; justify-content: center; margin: 0.6rem 0; }
+  .otp input { width: 48px; height: 52px; text-align: center; font-size: 1.3rem; border: 2px solid #123a6b; border-radius: 8px; padding: 0; }
+  .escape { display: block; width: 100%; min-height: 48px; margin-top: 1rem; background: transparent; border: none; color: #8a0c16; font-weight: 700; font-size: 1rem; text-decoration: underline; cursor: pointer; }
+
+  /* --- reveal breaks out of the phone into the calm education world --- */
+  .revealed .statusbar, .revealed .appbar, .revealed .homebar { display: none; }
+  .revealed .phone { background: var(--paper); border: 3px solid var(--navy); border-radius: 16px; }
+  .revealed .screen { background: var(--paper); height: min(70vh, 620px); border-radius: 13px; }
+  .reveal { padding: 1rem; }
+  .reveal-lead { display: flex; gap: 0.6rem; align-items: flex-start; font-size: 1.05rem; font-weight: 600; }
+  .flags { list-style: none; padding: 0; }
+  .flag { display: flex; gap: 0.6rem; border-top: 2px solid #e5ddc9; padding: 0.7rem 0; }
+  .flag .rule { color: var(--navy); font-weight: 700; }
+  .resources { padding-left: 1.2rem; }
+  .resources li { margin: 0.4rem 0; }
+
+  /* --- simulator controls + shared buttons --- */
+  .navrow { display: flex; gap: 0.7rem; }
+  .navrow.inner { border-top: 2px solid #e5ddc9; padding-top: 0.8rem; margin-top: 0.5rem; }
+  .btn {
+    min-height: 48px; font-size: 1.05rem; font-weight: 700; padding: 0.6rem 1.2rem; border-radius: 10px;
+    border: 2px solid var(--navy); cursor: pointer; text-decoration: none;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .btn.primary { background: var(--navy); color: #fff; flex: 1; }
+  .btn.ghost { background: #fff; color: var(--navy); }
+  .btn.danger { background: var(--red); color: #fff; border-color: var(--red); }
+  .btn.block { width: 100%; }
+</style>

@@ -1,0 +1,95 @@
+{
+  "id": "romance",
+  "titleKey": "romance.title",
+  "hotspot": {
+    "x": 66,
+    "y": 44,
+    "scale": 0.42,
+    "labelKey": "romance.hotspot"
+  },
+  "art": "public/assets/char-romance.webp",
+  "difficulty": "medium",
+  "brand": "Robert Lim",
+  "steps": [
+    {
+      "type": "chat",
+      "from": "seller",
+      "textKey": "romance.msg.hi",
+      "flag": "fastLove"
+    },
+    {
+      "type": "chat",
+      "from": "seller",
+      "textKey": "romance.msg.love",
+      "flag": "fastLove"
+    },
+    {
+      "type": "chat",
+      "from": "seller",
+      "textKey": "romance.msg.emergency",
+      "flag": "sobStory"
+    },
+    {
+      "type": "choice",
+      "options": [
+        {
+          "textKey": "romance.opt.refuse",
+          "next": "reveal-early",
+          "flag": "neverMet"
+        },
+        {
+          "textKey": "romance.opt.help",
+          "next": "acct",
+          "flag": null
+        }
+      ]
+    },
+    {
+      "id": "acct",
+      "type": "chat",
+      "from": "seller",
+      "textKey": "romance.msg.account",
+      "flag": "askMoney"
+    },
+    {
+      "type": "reveal",
+      "resourceSet": "banking"
+    }
+  ],
+  "redFlags": [
+    {
+      "id": "fastLove",
+      "titleKey": "romance.flag.fastLove.title",
+      "whyKey": "romance.flag.fastLove.why",
+      "ruleKey": "romance.flag.fastLove.rule"
+    },
+    {
+      "id": "neverMet",
+      "titleKey": "romance.flag.neverMet.title",
+      "whyKey": "romance.flag.neverMet.why",
+      "ruleKey": "romance.flag.neverMet.rule"
+    },
+    {
+      "id": "sobStory",
+      "titleKey": "romance.flag.sobStory.title",
+      "whyKey": "romance.flag.sobStory.why",
+      "ruleKey": "romance.flag.sobStory.rule"
+    },
+    {
+      "id": "askMoney",
+      "titleKey": "romance.flag.askMoney.title",
+      "whyKey": "romance.flag.askMoney.why",
+      "ruleKey": "romance.flag.askMoney.rule"
+    },
+    {
+      "id": "secrecy",
+      "titleKey": "romance.flag.secrecy.title",
+      "whyKey": "romance.flag.secrecy.why",
+      "ruleKey": "romance.flag.secrecy.rule"
+    }
+  ],
+  "reveal": {
+    "resourceSet": "banking",
+    "summaryKey": "romance.reveal.summary"
+  }
+}

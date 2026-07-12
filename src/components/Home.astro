@@ -1,0 +1,43 @@
+---
+// Homepage body, shared by every language route. Heading + intro, the scene
+// hub, and the auto-built "Learn more" list from content/pages/*.md.
+import SceneHub from './SceneHub.astro';
+import { t, type Lang } from '../lib/i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+
+const pageMods = import.meta.glob<{ frontmatter: { title: string; slug: string; order?: number; summary?: string } }>(
+  '../../content/pages/*.md',
+  { eager: true },
+);
+const pages = Object.values(pageMods)
+  .map((m) => m.frontmatter)
+  .filter((p) => (p as any).lang === lang)
+  .sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
+const pageHref = (slug: string) => (lang === 'ms' ? `/pages/${slug}` : `/${lang}/pages/${slug}`);
+---
+<h1>{t(lang, 'home.heading')}</h1>
+<p>{t(lang, 'home.intro')}</p>
+
+<SceneHub lang={lang} />
+
+<section class="learn" aria-labelledby="learn-h">
+  <h2 id="learn-h">{t(lang, 'site.learnMore')}</h2>
+  <ul>
+    {pages.map((p) => (
+      <li>
+        <a href={pageHref(p.slug)}>{p.title}</a>
+        {p.summary && <p>{p.summary}</p>}
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .learn { margin-top: 2.5rem; }
+  .learn ul { list-style: none; padding: 0; }
+  .learn li { border-top: 2px solid #e5ddc9; padding: 1rem 0; }
+  .learn a { font-size: 1.25rem; font-weight: 700; }
+  .learn p { margin: 0.35rem 0 0; }
+</style>

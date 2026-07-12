@@ -1,0 +1,98 @@
+---
+// Scene hub: one wide, horizontally-scrollable illustrated neighborhood where
+// every scam is drawn into the scene. Each scenario places a clickable "!"
+// marker (from its hotspot {x,y}, % of the canvas) over the relevant character;
+// tapping it opens that scenario's phone simulation.
+import PhoneSim from './PhoneSim.astro';
+import { buildSim, type RawScenario } from '../lib/scenario';
+import { t, type Lang } from '../lib/i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+
+const modules = import.meta.glob<{ default: RawScenario }>('../../content/scenarios/*.json', { eager: true });
+const scenarios = Object.values(modules).map((m) => m.default);
+const sims = scenarios.map((s) => ({ raw: s, sim: buildSim(s, lang) }));
+---
+<section class="scene" aria-label={t(lang, 'home.intro')}>
+  <div class="canvas">
+    <img class="scene-bg" src="/assets/scene-neighborhood.webp" alt="" width="2600" height="1103" loading="eager" />
+    {sims.map(({ raw }) => (
+      <button
+        type="button"
+        class="marker"
+        style={`left:${raw.hotspot.x}%; top:${raw.hotspot.y}%`}
+        data-open={`sim-${raw.id}`}
+        aria-label={t(lang, raw.hotspot.labelKey)}
+      >
+        <span class="marker-dot" aria-hidden="true">!</span>
+        <span class="marker-tag" aria-hidden="true">{t(lang, raw.hotspot.labelKey)}</span>
+      </button>
+    ))}
+  </div>
+</section>
+
+{sims.map(({ sim }) => <PhoneSim sim={sim} />)}
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.marker[data-open]').forEach((b) =>
+    b.addEventListener('click', () => {
+      const d = document.getElementById(b.dataset.open!) as HTMLDialogElement | null;
+      d?.showModal();
+    }),
+  );
+</script>
+
+<style>
+  /* Full-bleed: break out of the max-width <main> to span the whole viewport. */
+  .scene {
+    width: 100vw; margin-left: calc(50% - 50vw);
+    border-top: 3px solid var(--navy); border-bottom: 3px solid var(--navy);
+    overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch;
+    background: var(--paper);
+  }
+  /* aspect-ratio drives the width from the height, so the canvas is always wider
+     than the viewport and pans horizontally (pattern from the eduverse hub). */
+  .canvas { position: relative; height: min(88vh, 820px); aspect-ratio: 2600 / 1103; }
+  .scene-bg { display: block; height: 100%; width: 100%; }
+
+  /* "!" marker — the whole button is the ≥48px tap target. Amber dot + "!" glyph
+     + an always-visible text label (never colour alone). The accessible name is
+     the visible label text. A breathing ring draws the eye without an extra node. */
+  .marker {
+    position: absolute; transform: translate(-50%, -50%);
+    display: flex; align-items: center; justify-content: center;
+    min-width: 48px; min-height: 48px; padding: 0;
+    background: transparent; border: none; cursor: pointer;
+  }
+  .marker-dot {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--amber); color: #000; /* black on amber ≈9.7:1 */
+    border: 3px solid var(--navy);
+    font-size: 1.7rem; font-weight: 900; line-height: 1;
+    display: flex; align-items: center; justify-content: center;
+    transition: transform 0.15s ease;
+    animation: breathe 2.4s ease-in-out infinite;
+  }
+  @keyframes breathe {
+    0%, 100% { box-shadow: 0 3px 8px rgba(0, 0, 0, 0.4), 0 0 0 0 rgba(232, 163, 61, 0.6); }
+    50%      { box-shadow: 0 3px 8px rgba(0, 0, 0, 0.4), 0 0 0 12px rgba(232, 163, 61, 0); }
+  }
+  /* Title is hidden until hover/focus/tap so it never blocks the illustration;
+     it floats as a tooltip below the dot. The accessible name is on the button. */
+  .marker-tag {
+    position: absolute; top: calc(100% + 4px); left: 50%; transform: translateX(-50%);
+    background: rgba(11, 46, 59, 0.96); color: #fff; /* white on navy ≈14:1 */
+    font-size: 1rem; font-weight: 700; line-height: 1.2; text-align: center; white-space: nowrap;
+    padding: 0.3rem 0.7rem; border-radius: 14px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    opacity: 0; transition: opacity 0.15s ease; pointer-events: none; z-index: 2;
+  }
+  .marker:hover .marker-tag, .marker:focus-visible .marker-tag { opacity: 1; }
+  .marker:hover .marker-dot, .marker:focus-visible .marker-dot { transform: scale(1.18); animation-play-state: paused; }
+  .marker:focus-visible { outline: none; }
+  .marker:focus-visible .marker-dot { outline: 4px solid var(--gold); outline-offset: 4px; }
+  @media (prefers-reduced-motion: reduce) {
+    .marker-dot { animation: none; transition: none; }
+  }
+</style>

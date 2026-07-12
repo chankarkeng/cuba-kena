@@ -1,0 +1,108 @@
+{
+  "id": "invest",
+  "titleKey": "invest.title",
+  "hotspot": {
+    "x": 82,
+    "y": 54,
+    "scale": 0.45,
+    "labelKey": "invest.hotspot"
+  },
+  "art": "public/assets/char-investment.webp",
+  "difficulty": "medium",
+  "brand": "Coach Vincent",
+  "loginTarget": "GerakWang Invest",
+  "steps": [
+    {
+      "type": "chat",
+      "from": "seller",
+      "textKey": "invest.msg.invite",
+      "flag": "guaranteed"
+    },
+    {
+      "type": "chat",
+      "from": "seller",
+      "textKey": "invest.msg.profit",
+      "flag": "fakeProof"
+    },
+    {
+      "type": "chat",
+      "from": "seller",
+      "textKey": "invest.msg.slots",
+      "flag": "urgency"
+    },
+    {
+      "type": "choice",
+      "options": [
+        {
+          "textKey": "invest.opt.skeptical",
+          "next": "reveal-early",
+          "flag": "guaranteed"
+        },
+        {
+          "textKey": "invest.opt.join",
+          "next": "dep",
+          "flag": null
+        }
+      ]
+    },
+    {
+      "id": "dep",
+      "type": "screen",
+      "screen": "login",
+      "textKey": "invest.msg.deposit",
+      "flag": "depositAcct"
+    },
+    {
+      "type": "screen",
+      "screen": "otp",
+      "textKey": "invest.msg.otp",
+      "flag": "otpTheft"
+    },
+    {
+      "type": "reveal",
+      "resourceSet": "banking"
+    }
+  ],
+  "redFlags": [
+    {
+      "id": "guaranteed",
+      "titleKey": "invest.flag.guaranteed.title",
+      "whyKey": "invest.flag.guaranteed.why",
+      "ruleKey": "invest.flag.guaranteed.rule"
+    },
+    {
+      "id": "fakeProof",
+      "titleKey": "invest.flag.fakeProof.title",
+      "whyKey": "invest.flag.fakeProof.why",
+      "ruleKey": "invest.flag.fakeProof.rule"
+    },
+    {
+      "id": "urgency",
+      "titleKey": "invest.flag.urgency.title",
+      "whyKey": "invest.flag.urgency.why",
+      "ruleKey": "invest.flag.urgency.rule"
+    },
+    {
+      "id": "depositAcct",
+      "titleKey": "invest.flag.depositAcct.title",
+      "whyKey": "invest.flag.depositAcct.why",
+      "ruleKey": "invest.flag.depositAcct.rule"
+    },
+    {
+      "id": "noWithdraw",
+      "titleKey": "invest.flag.noWithdraw.title",
+      "whyKey": "invest.flag.noWithdraw.why",
+      "ruleKey": "invest.flag.noWithdraw.rule"
+    },
+    {
+      "id": "otpTheft",
+      "titleKey": "invest.flag.otpTheft.title",
+      "whyKey": "invest.flag.otpTheft.why",
+      "ruleKey": "invest.flag.otpTheft.rule"
+    }
+  ],
+  "reveal": {
+    "resourceSet": "banking",
+    "summaryKey": "invest.reveal.summary"
+  }
+}

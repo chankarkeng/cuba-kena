@@ -1,0 +1,304 @@
+{
+  "site": {
+    "name": "Cuba Kena",
+    "tagline": "Get scammed, safely — so you never do for real.",
+    "simLabel": "Awareness Simulation — nothing you type is saved",
+    "learnMore": "Learn more",
+    "start": "Start",
+    "next": "Next",
+    "back": "Back",
+    "close": "Close",
+    "textBigger": "Bigger text",
+    "textSmaller": "Smaller text",
+    "shareFamily": "Share with family",
+    "playAgain": "Try again",
+    "home": "Home"
+  },
+  "sim": {
+    "online": "Online",
+    "unknownSource": "Unknown source",
+    "install": "Install",
+    "cancel": "Cancel",
+    "allow": "Allow",
+    "deny": "Deny",
+    "login": "Log in",
+    "userId": "User ID",
+    "password": "Password",
+    "verify": "Verify",
+    "permSms": "Read your SMS messages",
+    "permScreen": "Display over other apps / control screen",
+    "feelsWrong": "This feels wrong — stop"
+  },
+  "home": {
+    "heading": "Know the scam before it knows you",
+    "intro": "Explore this Malaysian neighbourhood — a home, a market, some eateries, and a hidden office. Tap anyone to try their scam, safely, then learn the warning signs. Scroll sideways to see everyone.",
+    "chooseLang": "Choose language"
+  },
+  "romance": {
+    "title": "The Online Lover Who Needs Money",
+    "hotspot": "Lonely, texting a stranger",
+    "msg": {
+      "hi": "Hello dear, I saw your photo and I feel we have a special connection. 🌹",
+      "love": "You are always in my heart. I've never felt this way so fast — I want us to be together.",
+      "emergency": "My love, I have an emergency overseas and my accounts are frozen. You are the only one I can trust.",
+      "account": "Thank you, my love. Please transfer RM3,000 to this account today. Don't tell your family — they won't understand us."
+    },
+    "opt": {
+      "refuse": "We've never met — I won't send money.",
+      "help": "Oh no, how can I help you?"
+    },
+    "flag": {
+      "fastLove": {
+        "title": "Love too fast",
+        "why": "A stranger says 'I love you' within days to make you feel special and lower your guard.",
+        "rule": "Real love doesn't rush. Slow down."
+      },
+      "neverMet": {
+        "title": "You've never met",
+        "why": "They always have a reason they can't meet or video call — because the photo isn't really them.",
+        "rule": "Never met in person? Never send money."
+      },
+      "sobStory": {
+        "title": "A sudden emergency",
+        "why": "A frozen account, a hospital bill, a stuck parcel — the story is built to pull your heart and your wallet.",
+        "rule": "An online partner asking for money is a scam, every time."
+      },
+      "askMoney": {
+        "title": "Asks you to transfer",
+        "why": "Once you send it, the money is gone — and so are they.",
+        "rule": "Never transfer money to someone you only know online."
+      },
+      "secrecy": {
+        "title": "Keep it a secret",
+        "why": "'Don't tell your family' removes the one person who could warn you.",
+        "rule": "If they say keep it secret, tell someone you trust today."
+      }
+    },
+    "reveal": {
+      "summary": "If this were real, your savings would be gone and 'Robert' would vanish. This is Malaysia's love scam: fast affection → a sad emergency → 'transfer money, tell no one'. But relax — this was a simulation. Nothing you typed was saved or sent."
+    }
+  },
+  "invest": {
+    "title": "The 'Guaranteed Profit' Investment",
+    "hotspot": "Too-good investment coach",
+    "msg": {
+      "invite": "Join my VIP group! I help ordinary people earn 30% profit every month, guaranteed. 📈",
+      "profit": "Look at my members' screenshots — RM1,000 became RM5,000 in two weeks!",
+      "slots": "Only 3 slots left today. Deposit now before the price goes up.",
+      "deposit": "Log in to our GerakWang platform and deposit RM1,000 to begin.",
+      "otp": "Enter the OTP we sent to confirm your deposit."
+    },
+    "opt": {
+      "skeptical": "Guaranteed profit? That sounds fake.",
+      "join": "Wow, okay — how do I start?"
+    },
+    "flag": {
+      "guaranteed": {
+        "title": "'Guaranteed' high returns",
+        "why": "No real investment can promise fixed high profits. That promise itself is the scam.",
+        "rule": "Guaranteed profit means a guaranteed scam."
+      },
+      "fakeProof": {
+        "title": "Screenshots of profit",
+        "why": "Profit screenshots and 'member' testimonials are easy to fake.",
+        "rule": "Don't trust screenshots. Trust a real licence."
+      },
+      "urgency": {
+        "title": "Hurry, few slots left",
+        "why": "Rushing you stops you from checking whether it's real.",
+        "rule": "A real investment is still there tomorrow."
+      },
+      "depositAcct": {
+        "title": "Deposit into their platform",
+        "why": "Your money goes into their app or account, not a regulated one you control.",
+        "rule": "Only invest through a licensed, regulated bank or platform."
+      },
+      "noWithdraw": {
+        "title": "You can't take it out",
+        "why": "They show 'profits' on screen, then block you when you withdraw — unless you pay more 'fees'.",
+        "rule": "Can't withdraw freely? It's a trap."
+      },
+      "otpTheft": {
+        "title": "Asks for your OTP",
+        "why": "The OTP lets them into your real bank account.",
+        "rule": "Your OTP is for you only. Never share it."
+      }
+    },
+    "reveal": {
+      "summary": "If this were real, your RM1,000 — and more 'fees' — would be gone, with no way to withdraw. This is the investment scam: guaranteed profit → fake screenshots → deposit and OTP handed over. But relax — this was a simulation. Nothing you typed was saved or sent."
+    }
+  },
+  "parcel": {
+    "title": "The 'Your Parcel Is Held' Scam",
+    "hotspot": "Courier with a 'held' parcel",
+    "msg": {
+      "held": "PakejPos: Your parcel is held at our centre. Update your details to receive it.",
+      "fee": "A small clearance fee of RM1.00 is needed to release your parcel today.",
+      "link": "Pay here: pakejpos-delivery.top/pay — hurry, or your parcel is returned tomorrow.",
+      "card": "Enter your bank card and login details to pay the RM1.00 fee.",
+      "otp": "Enter the OTP to confirm the RM1.00 payment."
+    },
+    "opt": {
+      "ignore": "I'm not expecting a parcel — I'll ignore this.",
+      "pay": "It's only RM1 — okay, let me pay."
+    },
+    "flag": {
+      "unexpected": {
+        "title": "A parcel you didn't order",
+        "why": "The message hopes you're expecting something and tap before thinking.",
+        "rule": "Not expecting a parcel? It isn't real."
+      },
+      "smallFee": {
+        "title": "Just a tiny fee",
+        "why": "The RM1 is bait — it gets you to enter your card, which is the real target.",
+        "rule": "A real courier doesn't chase tiny fees by link."
+      },
+      "badLink": {
+        "title": "Pay through this link",
+        "why": "The link opens a fake page that looks like the courier's, built to grab your details.",
+        "rule": "Never pay through a link in a message."
+      },
+      "cardHarvest": {
+        "title": "Asks for card + bank login",
+        "why": "To 'pay RM1' they take your full card number and banking password.",
+        "rule": "Type your card only into apps you opened yourself."
+      },
+      "otpTheft": {
+        "title": "Asks for your OTP",
+        "why": "With your OTP they empty the account — not take RM1.",
+        "rule": "Your OTP is for you only. Never share it."
+      }
+    },
+    "reveal": {
+      "summary": "If this were real, they wouldn't take RM1 — they'd drain your account. This is the parcel scam: an unexpected 'held parcel' → a tiny fee → a fake link that steals your card and OTP. But relax — this was a simulation. Nothing you typed was saved or sent."
+    }
+  },
+  "authority": {
+    "title": "The Fake Officer 'Safe Account' Scam",
+    "hotspot": "Stern 'officer' on the phone",
+    "msg": {
+      "accuse": "This is Officer Lim. Your bank account is linked to a crime. If you don't cooperate now, you will be arrested.",
+      "secret": "Do not tell anyone — not even your family. This is a confidential investigation.",
+      "verify": "To clear your name, move your money to our safe account and verify your identity now.",
+      "login": "Log in to your bank now so we can 'verify' your account.",
+      "otp": "Read out the OTP the bank just sent you."
+    },
+    "opt": {
+      "hangup": "Real police don't work like this — I'll hang up.",
+      "comply": "I'm scared. Okay, what must I do?"
+    },
+    "flag": {
+      "fear": {
+        "title": "Threats and fear",
+        "why": "'You'll be arrested' switches off calm thinking and makes you obey.",
+        "rule": "Fear is the tool. Hang up and breathe."
+      },
+      "secrecy": {
+        "title": "Tell no one",
+        "why": "Secrecy stops your family or bank from spotting the scam.",
+        "rule": "A real officer never forbids you from telling family."
+      },
+      "safeAccount": {
+        "title": "Move to a 'safe account'",
+        "why": "There is no safe account — it's the scammer's account.",
+        "rule": "No real authority asks you to transfer your money."
+      },
+      "credHarvest": {
+        "title": "Log in to 'verify'",
+        "why": "They capture your banking login as you type it.",
+        "rule": "Never log in to your bank because a caller told you to."
+      },
+      "otpTheft": {
+        "title": "Read out your OTP",
+        "why": "Your OTP is the final key to your account.",
+        "rule": "Never read your OTP to anyone on a call."
+      }
+    },
+    "reveal": {
+      "summary": "If this were real, your money would be moved to the scammer's 'safe account'. This is the impersonation scam: a scary accusation → 'tell no one' → log in and share your OTP. Real police and banks never ask for this. But relax — this was a simulation. Nothing you typed was saved or sent."
+    }
+  },
+  "qr": {
+    "title": "The QR Code 'Free Gift' Scam",
+    "hotspot": "Scanning a mystery QR code",
+    "msg": {
+      "poster": "🎁 Scan this QR code to claim your FREE lucky-draw gift! Everyone wins today.",
+      "scan": "Scan it, then install our LuckyGift app to receive your prize.",
+      "install": "Install the LuckyGift app. If your phone warns 'not safe', just tap continue.",
+      "permissions": "The app needs to read your SMS and control your screen to send your prize.",
+      "login": "Log in with your bank to receive the RM500 prize money.",
+      "otp": "Enter the OTP the bank just sent to claim your prize."
+    },
+    "opt": {
+      "skeptical": "Why must I install an app for a free gift?",
+      "scan": "A free gift? Okay, let me scan."
+    },
+    "flag": {
+      "unknownQr": {
+        "title": "A QR code from nowhere",
+        "why": "A poster, sticker or message with a 'free gift' QR is bait — you can't see where it really leads.",
+        "rule": "Don't scan random QR codes for prizes."
+      },
+      "qrToApp": {
+        "title": "A QR that installs an app",
+        "why": "A safe QR opens a menu or a page. One that makes you install an app from a link is the scam.",
+        "rule": "Never install an app a QR code sends you."
+      },
+      "smsAccess": {
+        "title": "Wants to read your SMS",
+        "why": "That's how your OTP is stolen. A gift app never needs your messages.",
+        "rule": "Permission doesn't fit the app? Deny and delete it."
+      },
+      "credHarvest": {
+        "title": "Asks for your bank login",
+        "why": "You never log into your bank to 'receive' money — only the scammer gains.",
+        "rule": "Never type your bank password into an app you were sent."
+      },
+      "otpTheft": {
+        "title": "Asks for your OTP",
+        "why": "The OTP is the final key — it empties your account.",
+        "rule": "Your OTP is for you only. Never share it."
+      }
+    },
+    "reveal": {
+      "summary": "If this were real, your account would be emptied — there was never a prize. This is the QR scam: a 'free gift' QR → an app from a link → your SMS, bank login and OTP taken. But relax — this was a simulation. Nothing you typed was saved or sent."
+    }
+  },
+  "callcenter": {
+    "title": "Behind the Scenes: The Scam Office",
+    "hotspot": "Who's really behind the scams?",
+    "msg": {
+      "intro": "Psst… want to see who's really messaging you? Come up to this office.",
+      "truth": "The 'officer', the 'lover', the 'bank staff' — often the same workers in one scam call centre. Smart shirt on top, beach shorts below."
+    },
+    "flag": {
+      "disguise": {
+        "title": "A costume, not a person",
+        "why": "They wear a uniform or a handsome photo like a costume. What you see is never who they really are.",
+        "rule": "A title or a photo proves nothing. Check for yourself."
+      },
+      "notPersonal": {
+        "title": "It's not personal",
+        "why": "They message thousands of people with the same script. You were not specially chosen.",
+        "rule": "A stranger who contacts you first deserves extra caution."
+      },
+      "script": {
+        "title": "They follow a script",
+        "why": "Every scam uses the same moves: excitement or fear, then hurry, then secrecy, then 'pay' or 'log in'.",
+        "rule": "Spot the moves — that's how you beat any scam."
+      }
+    },
+    "reveal": {
+      "summary": "The people behind every scam here are ordinary criminals reading a script in an office — professional shirts on top, beach shorts below. It was never real, and being targeted is never your fault. Learn the moves and you can stop the real thing. If you or someone you know was caught, help is below."
+    }
+  },
+  "resources": {
+    "banking": {
+      "heading": "If you or someone you know was scammed",
+      "nsrc": "National Scam Response Centre (NSRC) — call 997 immediately.",
+      "bank": "Your bank's 24/7 fraud hotline — lock the account right away.",
+      "cyber999": "Cyber999 / MyCERT — report the scam app and link.",
+      "semakmule": "Semak Mule (PDRM) — check an account/phone number before you pay."
+    }
+  }
+}

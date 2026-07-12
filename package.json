@@ -1,0 +1,23 @@
+{
+  "name": "cuba-kena",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Malaysia scam-awareness vaccine — zero-capture, elderly-first, multilingual.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "validate": "node scripts/validate.mjs",
+    "generate-assets": "node scripts/generate-assets.mjs",
+    "check": "npm run validate && npm run build"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "astro": "^5.14.1"
+  },
+  "devDependencies": {},
+  "//": "Static Astro. The interactive phone sim is a vanilla-JS <script> island — no Preact needed. Content (scenarios/locales/pages) is loaded via import.meta.glob; scripts/validate.mjs is the schema gate, so no content-collections config. Add @fal-ai/client as a devDependency only when wiring generate-assets."
+}

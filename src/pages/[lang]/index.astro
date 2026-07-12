@@ -1,0 +1,14 @@
+---
+// Localized homepages: /en/, /zh/, /ta/  (ms lives at /).
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Home from '../../components/Home.astro';
+import { LANGS, type Lang } from '../../lib/i18n';
+
+export function getStaticPaths() {
+  return LANGS.filter((l) => l !== 'ms').map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Lang;
+---
+<BaseLayout lang={lang}>
+  <Home lang={lang} />
+</BaseLayout>

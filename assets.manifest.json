@@ -1,0 +1,59 @@
+{
+  "manifestVersion": "1.1",
+  "projectName": "Eduverse Scam Canvas",
+  "styleBlock": "2D vector art, clean lines, comic book style, flat bold colors, thick outlines. High quality, detailed illustration. Isometric perspective. Warm golden hour sunlight hitting from the top-left. NOT photorealistic, NOT scary, NOT corporate.",
+  "negativePrompt": "photorealistic, horror, gore, tiny details, cluttered, low contrast, text, letters, watermark, logos of real brands, real police or government insignia",
+  "palette": [
+    "#C1121F",
+    "#FFD60A",
+    "#1B9C85",
+    "#0B2E3B",
+    "#E8A33D",
+    "#F6F1E7"
+  ],
+  "paletteNamed": {
+    "warningRed": "#C1121F",
+    "festiveGold": "#FFD60A",
+    "safeGreen": "#1B9C85",
+    "eduNavy": "#0B2E3B",
+    "cautionAmber": "#E8A33D",
+    "bgWarmPaper": "#F6F1E7"
+  },
+  "notes": "No text in any image — all captions come from content/locales. 'alt' is required and gets wired into components for screen-reader / TTS users (elderly-first). v1.1: ONE populated isometric neighborhood composite with every scam drawn in; the UI overlays clickable '!' markers positioned by each scenario's hotspot {x,y}. No separate character sprites.",
+  "assets": [
+    {
+      "id": "canvas-base-neighborhood",
+      "type": "raster",
+      "out": "public/assets/scene-neighborhood.webp",
+      "aspect": "21:9",
+      "size": "landscape_21_9",
+      "layout": {
+        "width": "3000px",
+        "height": "1000px"
+      },
+      "transparent": false,
+      "prompt": "Ultra-wide 21:9 isometric Malaysian neighborhood cutaway, continuous left to right, with every scam drawn in. LEFT terrace house: an older man at a study desk looks terrified holding a phone (impersonation); at the front gate a stressed rider in a plain green-orange jacket holds a parcel and points at his phone (phishing). CENTER wet market (pasar): two older aunties confusedly scan a QR code with their phones (malware). RIGHT cafe: a woman smiles dreamily at her phone with pink hearts (catfishing); beside it a mamak with red plastic tables where a slick suited young man shows a rising green chart on a tablet (high-yield scam). TOP-RIGHT background office: a cluster of scammers in professional tops (plain generic uniforms, pilot-style shirts, suits, no real logos) but floral beach shorts and slippers below the desks (demystification reveal). Warm golden hour from the top-left. No text, no real brand or agency logos.",
+      "alt": "An illustrated Malaysian neighborhood — a home, a wet market, a cafe and mamak, and a hidden office upstairs — with people acting out six common scams.",
+      "role": "background",
+      "notes": "Single populated composite. Clickable \"!\" markers are placed over each scam via each scenario's hotspot {x,y}; there are no separate character sprite files."
+    },
+    {
+      "id": "icon-flag",
+      "role": "icon",
+      "type": "vector",
+      "out": "public/assets/icon-flag.svg",
+      "transparent": true,
+      "prompt": "A simple warning red flag icon, bold and clear",
+      "alt": "A red warning flag."
+    },
+    {
+      "id": "icon-shield",
+      "role": "icon",
+      "type": "vector",
+      "out": "public/assets/icon-shield.svg",
+      "transparent": true,
+      "prompt": "A simple friendly protective shield with a check mark, bold and clear",
+      "alt": "A protective shield with a check mark."
+    }
+  ]
+}

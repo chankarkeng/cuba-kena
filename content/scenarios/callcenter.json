@@ -1,0 +1,55 @@
+{
+  "id": "callcenter",
+  "titleKey": "callcenter.title",
+  "hotspot": {
+    "x": 84,
+    "y": 12,
+    "scale": 0.3,
+    "labelKey": "callcenter.hotspot"
+  },
+  "art": "public/assets/char-call-center.webp",
+  "difficulty": "easy",
+  "brand": "Di Sebalik Tabir",
+  "steps": [
+    {
+      "type": "chat",
+      "from": "seller",
+      "textKey": "callcenter.msg.intro",
+      "flag": "disguise"
+    },
+    {
+      "type": "chat",
+      "from": "seller",
+      "textKey": "callcenter.msg.truth",
+      "flag": "notPersonal"
+    },
+    {
+      "type": "reveal",
+      "resourceSet": "banking"
+    }
+  ],
+  "redFlags": [
+    {
+      "id": "disguise",
+      "titleKey": "callcenter.flag.disguise.title",
+      "whyKey": "callcenter.flag.disguise.why",
+      "ruleKey": "callcenter.flag.disguise.rule"
+    },
+    {
+      "id": "notPersonal",
+      "titleKey": "callcenter.flag.notPersonal.title",
+      "whyKey": "callcenter.flag.notPersonal.why",
+      "ruleKey": "callcenter.flag.notPersonal.rule"
+    },
+    {
+      "id": "script",
+      "titleKey": "callcenter.flag.script.title",
+      "whyKey": "callcenter.flag.script.why",
+      "ruleKey": "callcenter.flag.script.rule"
+    }
+  ],
+  "reveal": {
+    "resourceSet": "banking",
+    "summaryKey": "callcenter.reveal.summary"
+  }
+}

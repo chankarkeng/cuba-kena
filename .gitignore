@@ -1,0 +1,17 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# deps & build
+node_modules/
+dist/
+.astro/
+
+# generated art (optional: comment out if you want to commit assets)
+# public/assets/generated/
+
+# os / editor
+.DS_Store
+*.log
+.vscode/

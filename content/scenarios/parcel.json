@@ -1,0 +1,102 @@
+{
+  "id": "parcel",
+  "titleKey": "parcel.title",
+  "hotspot": {
+    "x": 24,
+    "y": 62,
+    "scale": 0.42,
+    "labelKey": "parcel.hotspot"
+  },
+  "art": "public/assets/char-parcel.webp",
+  "difficulty": "easy",
+  "brand": "PakejPos",
+  "loginTarget": "PakejPos",
+  "steps": [
+    {
+      "type": "chat",
+      "from": "seller",
+      "textKey": "parcel.msg.held",
+      "flag": "unexpected"
+    },
+    {
+      "type": "chat",
+      "from": "seller",
+      "textKey": "parcel.msg.fee",
+      "flag": "smallFee"
+    },
+    {
+      "type": "chat",
+      "from": "seller",
+      "textKey": "parcel.msg.link",
+      "flag": "badLink"
+    },
+    {
+      "type": "choice",
+      "options": [
+        {
+          "textKey": "parcel.opt.ignore",
+          "next": "reveal-early",
+          "flag": "unexpected"
+        },
+        {
+          "textKey": "parcel.opt.pay",
+          "next": "pay",
+          "flag": null
+        }
+      ]
+    },
+    {
+      "id": "pay",
+      "type": "screen",
+      "screen": "login",
+      "textKey": "parcel.msg.card",
+      "flag": "cardHarvest"
+    },
+    {
+      "type": "screen",
+      "screen": "otp",
+      "textKey": "parcel.msg.otp",
+      "flag": "otpTheft"
+    },
+    {
+      "type": "reveal",
+      "resourceSet": "banking"
+    }
+  ],
+  "redFlags": [
+    {
+      "id": "unexpected",
+      "titleKey": "parcel.flag.unexpected.title",
+      "whyKey": "parcel.flag.unexpected.why",
+      "ruleKey": "parcel.flag.unexpected.rule"
+    },
+    {
+      "id": "smallFee",
+      "titleKey": "parcel.flag.smallFee.title",
+      "whyKey": "parcel.flag.smallFee.why",
+      "ruleKey": "parcel.flag.smallFee.rule"
+    },
+    {
+      "id": "badLink",
+      "titleKey": "parcel.flag.badLink.title",
+      "whyKey": "parcel.flag.badLink.why",
+      "ruleKey": "parcel.flag.badLink.rule"
+    },
+    {
+      "id": "cardHarvest",
+      "titleKey": "parcel.flag.cardHarvest.title",
+      "whyKey": "parcel.flag.cardHarvest.why",
+      "ruleKey": "parcel.flag.cardHarvest.rule"
+    },
+    {
+      "id": "otpTheft",
+      "titleKey": "parcel.flag.otpTheft.title",
+      "whyKey": "parcel.flag.otpTheft.why",
+      "ruleKey": "parcel.flag.otpTheft.rule"
+    }
+  ],
+  "reveal": {
+    "resourceSet": "banking",
+    "summaryKey": "parcel.reveal.summary"
+  }
+}
