@@ -28,7 +28,11 @@
     "verify": "Verify",
     "permSms": "Read your SMS messages",
     "permScreen": "Display over other apps / control screen",
-    "feelsWrong": "This feels wrong — stop"
+    "feelsWrong": "This feels wrong — stop",
+    "wellDone": {
+      "title": "Well done! You stayed safe.",
+      "body": "You spotted the warning signs and stopped — that is exactly how you beat a real scam. Keep it up."
+    }
   },
   "home": {
     "heading": "Know the scam before it knows you",

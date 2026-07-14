@@ -64,8 +64,13 @@ const { sim } = Astro.props;
 
     let i = 0;
     let thread: { side: string; text: string }[] = [];
+    // Did the user reach the reveal by a *positive* route — spotting the scam and
+    // stopping (an early-exit choice or a "feels wrong / cancel / deny" tap) —
+    // rather than by clicking all the way through to the end (getting "caught")?
+    // Only the positive route earns the congratulatory note in the reveal.
+    let escapedSafely = false;
 
-    const start = () => { i = 0; thread = []; render(); };
+    const start = () => { i = 0; thread = []; escapedSafely = false; render(); };
     const go = (n: number) => { i = n; render(); };
     const target = (key: string) => {
       if (key === 'reveal-early' || key === 'reveal') return revealIdx;
@@ -119,7 +124,11 @@ const { sim } = Astro.props;
 
     function wireSafeAdv() {
       screen.querySelectorAll<HTMLButtonElement>('[data-adv]').forEach((b) => b.addEventListener('click', () => go(i + 1)));
-      screen.querySelectorAll<HTMLButtonElement>('[data-safe]').forEach((b) => b.addEventListener('click', () => go(revealIdx)));
+      // A "feels wrong / cancel / deny" tap is the user spotting the scam and
+      // stopping — a positive route into the reveal, so mark it as such.
+      screen.querySelectorAll<HTMLButtonElement>('[data-safe]').forEach((b) =>
+        b.addEventListener('click', () => { escapedSafely = true; go(revealIdx); }),
+      );
     }
 
     function render() {
@@ -141,6 +150,11 @@ const { sim } = Astro.props;
           b.addEventListener('click', () => {
             const o = step.options[+b.dataset.opt!];
             thread.push({ side: 'me', text: o.text });
+            // The "good" option jumps early to the reveal — the user recognised
+            // the scam before any harm, so this is a positive route. Only the
+            // explicit `reveal-early` target counts: a plain `reveal` jump would
+            // let a future "you got caught" terminal choice wrongly earn praise.
+            if (o.next === 'reveal-early') escapedSafely = true;
             go(target(o.next));
           }),
         );
@@ -163,7 +177,13 @@ const { sim } = Astro.props;
         .map((f: any) => `<li class="flag"><img src="/assets/icon-flag.svg" alt="" width="28" height="28"><div><strong>${esc(f.title)}</strong><p>${esc(f.why)}</p><p class="rule">✅ ${esc(f.rule)}</p></div></li>`)
         .join('');
       const res = data.reveal.items.map((r: string) => `<li>${esc(r)}</li>`).join('');
+      // Positive route only: praise the user for spotting the scam and stopping,
+      // *on top of* the usual reveal. role="status" so screen readers announce it.
+      const congrats = escapedSafely
+        ? `<div class="reveal-congrats" role="status"><p class="rc-title">🎉 ${esc(ui.wellDoneTitle)}</p><p class="rc-body">${esc(ui.wellDoneBody)}</p></div>`
+        : '';
       screen.innerHTML = `<div class="reveal">
+        ${congrats}
         <p class="reveal-lead"><img src="/assets/icon-shield.svg" alt="" width="32" height="32"> ${esc(data.reveal.summary)}</p>
         <h3>${esc(data.reveal.heading || '')}</h3>
         <ul class="flags">${flags}</ul>
@@ -263,6 +283,15 @@ const { sim } = Astro.props;
   .revealed .phone { background: var(--paper); border: 3px solid var(--navy); border-radius: 16px; }
   .revealed .screen { background: var(--paper); height: min(70vh, 620px); min-height: 0; border-radius: 13px; }
   .reveal { padding: 1rem; }
+  /* Positive-route praise: calm green success banner. Dark green text on a soft
+     green wash ≈8:1 (≥7:1 AAA); an icon + words carry the meaning, never colour
+     alone. Only shown when the user spotted the scam and stopped. */
+  .reveal-congrats {
+    background: #e4f4e2; border: 2px solid #1b7a3d; border-radius: 12px;
+    padding: 0.8rem 1rem; margin-bottom: 1rem;
+  }
+  .reveal-congrats .rc-title { margin: 0 0 0.3rem; color: #0c4a22; font-weight: 800; font-size: 1.15rem; }
+  .reveal-congrats .rc-body { margin: 0; color: #0c4a22; font-size: 1.02rem; }
   .reveal-lead { display: flex; gap: 0.6rem; align-items: flex-start; font-size: 1.05rem; font-weight: 600; }
   .flags { list-style: none; padding: 0; }
   .flag { display: flex; gap: 0.6rem; border-top: 2px solid #e5ddc9; padding: 0.7rem 0; }

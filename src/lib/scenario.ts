@@ -82,6 +82,10 @@ export function buildSim(s: RawScenario, lang: string) {
       permSms: t(lang, 'sim.permSms'),
       permScreen: t(lang, 'sim.permScreen'),
       feelsWrong: t(lang, 'sim.feelsWrong'),
+      // Shown in the reveal only when the user reached it by a positive route
+      // (spotting the scam and stopping) — congratulate + motivate.
+      wellDoneTitle: t(lang, 'sim.wellDone.title'),
+      wellDoneBody: t(lang, 'sim.wellDone.body'),
     },
   };
 }
