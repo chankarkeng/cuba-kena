@@ -28,7 +28,11 @@
     "verify": "Sahkan",
     "permSms": "Baca mesej SMS anda",
     "permScreen": "Papar di atas app lain / kawal skrin",
-    "feelsWrong": "Rasa tak kena — berhenti dulu"
+    "feelsWrong": "Rasa tak kena — berhenti dulu",
+    "wellDone": {
+      "title": "Syabas! Awak selamat.",
+      "body": "Awak nampak tanda bahaya dan berhenti — itulah cara awak kalahkan penipu sebenar. Teruskan waspada."
+    }
   },
   "home": {
     "heading": "Kenali penipuan sebelum ia menipu anda",
