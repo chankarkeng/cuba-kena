@@ -1,6 +1,7 @@
 {
   "name": "cuba-kena",
   "version": "0.1.0",
+  "license": "MIT",
   "private": true,
   "type": "module",
   "description": "Malaysia scam-awareness vaccine — zero-capture, elderly-first, multilingual.",
